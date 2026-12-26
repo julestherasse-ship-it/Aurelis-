@@ -205,7 +205,7 @@
     var key = "lead:" + String(email || "").toLowerCase() + ":" + String(offer || "");
     try {
       var cached = sessionStorage.getItem(STORAGE_IDEMPOTENCY);
-      if (cached && cached.indexOf(key) === 0) return cached.split("|")[1];
+      if (cached && cached.indexOf(key + "|") === 0) return cached.slice(key.length + 1);
       var id =
         (window.crypto && crypto.randomUUID && crypto.randomUUID()) ||
         "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
@@ -513,16 +513,6 @@
     err.classList.add("is-visible");
   }
 
-  function budgetFromOffer(offerName, copy) {
-    var map = {
-      "Aurelis Essential": copy.budgets[1],
-      "Aurelis Signature": copy.budgets[2],
-      "Aurelis Prestige": copy.budgets[3],
-      "Aurelis Elite": copy.budgets[4],
-    };
-    return map[offerName] || copy.budgets[copy.budgets.length - 1];
-  }
-
   function applyPayloadDefaults(form) {
     var copy = t();
     if (form.elements.company && !String(form.elements.company.value || "").trim()) {
@@ -534,9 +524,8 @@
     if (form.elements.desiredDate && !String(form.elements.desiredDate.value || "").trim()) {
       form.elements.desiredDate.value = copy.desiredDefault;
     }
-    var offer = String((form.elements.offer && form.elements.offer.value) || "").trim();
     if (form.elements.budget && !String(form.elements.budget.value || "").trim()) {
-      form.elements.budget.value = budgetFromOffer(offer, copy);
+      form.elements.budget.value = copy.budgets[copy.budgets.length - 1];
     }
   }
 
@@ -582,7 +571,7 @@
       country: String(form.elements.country.value).trim() || copy.countryDefault,
       projectType: String(form.elements.projectType.value).trim(),
       needs: needsRaw,
-      budget: String(form.elements.budget.value).trim() || budgetFromOffer(offer, copy),
+      budget: String(form.elements.budget.value).trim() || copy.budgets[copy.budgets.length - 1],
       desiredDate: String(form.elements.desiredDate.value).trim() || copy.desiredDefault,
       offer: offer,
       priceLabel: String(form.elements.priceLabel.value).trim() || priceFor(offer),
@@ -634,12 +623,7 @@
       // Confirmation UI + Ads conversion ONLY when really recorded (or duplicate)
       // Ignore honeypot placeholder UUID (accepted:false + nil id)
       var nilId = !data.id || /^0{8}-0{4}-/.test(String(data.id));
-      var reallyStored = !!(
-        data.accepted ||
-        data.duplicate ||
-        data.opportunityId ||
-        (data.id && !nilId)
-      );
+      var reallyStored = data.accepted === true && !nilId;
       if (!reallyStored) {
         showError(
           lang() === "en"
@@ -679,6 +663,7 @@
       try {
         sessionStorage.removeItem(STORAGE_OFFER);
         sessionStorage.removeItem(STORAGE_PRICE);
+        sessionStorage.removeItem(STORAGE_IDEMPOTENCY);
       } catch (err) {
         /* noop */
       }
@@ -721,9 +706,6 @@
       if (stored.offer) info = stored;
     }
     e.preventDefault();
-    if (window.AurelisAnalytics && info && info.offer) {
-      window.AurelisAnalytics.offerClick(info.offer);
-    }
     openModal(info && info.offer ? info.offer : null, info && info.price ? info.price : "", {
       appointment: target.hasAttribute("data-appointment") || target.id === "finalCta",
       audit: isAudit,
