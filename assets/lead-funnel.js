@@ -9,7 +9,7 @@
     "Aurelis Essential": { fr: "990 € HTVA", en: "€990 excl. VAT" },
     "Aurelis Signature": { fr: "2 490 € HTVA", en: "€2,490 excl. VAT" },
     "Aurelis Prestige": { fr: "4 490 € HTVA", en: "€4,490 excl. VAT" },
-    "Aurelis Elite": { fr: "À partir de 7 490 € HTVA", en: "From €7,490 excl. VAT" },
+    "Aurelis Elite": { fr: "Sur devis", en: "By quotation" },
   };
 
   /* Aligne les prix sur le catalogue central si présent */

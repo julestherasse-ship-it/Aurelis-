@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Offres Aurelis — Essential, Signature, Prestige, Elite</title>
-  <meta name="description" content="Quatre offres Aurelis transparentes : Essential 990 €, Signature 2 490 €, Prestige 4 490 €, Elite à partir de 7 490 € HTVA. Devis après échange humain.">
+  <meta name="description" content="Quatre offres Aurelis transparentes : Essential 990 €, Signature 2 490 €, Prestige 4 490 €, Elite sur devis. Devis après échange humain.">
   <link rel="canonical" href="https://aurelis.ink/offres/">
   <link rel="alternate" hreflang="fr" href="https://aurelis.ink/offres/">
   <link rel="alternate" hreflang="en" href="https://aurelis.ink/en/offers/">
@@ -1183,12 +1183,11 @@ body.atelier .footer,
           </div>
         </article>
 
-        <article class="pricing-card" role="option" tabindex="0" data-offer="Aurelis Elite" data-price="À partir de 7 490 € HTVA" aria-selected="false" style="--card-delay: 0.26s">
+        <article class="pricing-card" role="option" tabindex="0" data-offer="Aurelis Elite" data-price="Sur devis" aria-selected="false" style="--card-delay: 0.26s">
           <span class="pricing-select-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
           <div class="pricing-tier">04</div>
           <h2 class="pricing-name">Aurelis Elite</h2>
-          <div class="pricing-price-prefix">À partir de</div>
-          <div class="pricing-price">7 490 €<span>HTVA</span></div>
+          <div class="pricing-price">Sur devis</div>
           <p class="pricing-tagline">Pour projets complexes et internationaux nécessitant une architecture sur mesure.</p>
           <ul class="pricing-features">
             <li>Développement sur mesure</li>
@@ -1202,7 +1201,7 @@ body.atelier .footer,
           </ul>
           <div class="pricing-actions">
             <button type="button" class="pricing-pick">Sélectionner</button>
-            <a href="/studio/?formule=elite" class="btn btn-ghost pricing-cta" data-offer="Aurelis Elite" data-price="À partir de 7 490 € HTVA" data-studio-open="1">Démarrer mon projet</a>
+            <a href="/studio/?formule=elite" class="btn btn-ghost pricing-cta" data-offer="Aurelis Elite" data-price="Sur devis" data-studio-open="1">Demander un devis</a>
           </div>
         </article>
       </div>
@@ -1282,7 +1281,7 @@ body.atelier .footer,
                 <td>990 €</td>
                 <td>2 490 €</td>
                 <td class="col-featured">4 490 €</td>
-                <td>Dès 7 490 €</td>
+                <td>Sur devis</td>
               </tr>
             </tbody>
           </table>
@@ -1330,7 +1329,7 @@ body.atelier .footer,
           </article>
           <article class="compare-mobile-card reveal d3">
             <h3>Elite</h3>
-            <div class="price">À partir de 7 490 € HTVA</div>
+            <div class="price">Sur devis</div>
             <dl>
               <div><dt>Pages</dt><dd>Sur mesure</dd></div>
               <div><dt>Design</dt><dd>Architecture unique</dd></div>
@@ -1513,6 +1512,7 @@ body.atelier .footer,
         });
 
         const link = card.querySelector('a[data-studio-open]');
+        selectionCta.textContent = finalCta.textContent = selectedOffer === 'Aurelis Elite' ? 'Demander un devis' : 'Démarrer mon projet';
         selectionCta.href = finalCta.href = link ? link.href : '/studio/';
         persistOffer(selectedOffer, price);
         selectionName.textContent = selectedOffer + (price ? ' — ' + price : '');
@@ -1526,6 +1526,7 @@ body.atelier .footer,
       }
 
       function clearSelection() {
+        selectionCta.textContent = finalCta.textContent = 'Démarrer mon projet';
         selectionCta.href = finalCta.href = '/studio/';
         selectedOffer = null;
         cards.forEach(function (c) {

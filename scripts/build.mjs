@@ -172,8 +172,8 @@ const forbidden = [
   'statistiques inventées',
 ];
 
-const priceTokensFr = ['990 €', '2 490 €', '4 490 €', '7 490 €'];
-const priceTokensEn = ['€990', '€2,490', '€4,490', '€7,490'];
+const priceTokensFr = ['990 €', '2 490 €', '4 490 €', 'Sur devis'];
+const priceTokensEn = ['€990', '€2,490', '€4,490', 'By quotation'];
 // Catalogue complet : home + offres (+ funnel). Les landings peuvent n’afficher qu’un sous-ensemble.
 const catalogFr = [html, offres, readFileSync(join(root, 'assets', 'lead-funnel.js'), 'utf8')];
 const catalogEn = [en, readFileSync(enOffers, 'utf8'), readFileSync(join(root, 'assets', 'lead-funnel.js'), 'utf8')];

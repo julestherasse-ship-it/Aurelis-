@@ -3,56 +3,87 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const read = p => fs.readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
-const studio = read('studio/index.html').split('<script>')[1].split('</script>')[0];
+const html = read('studio/index.html');
+const code = html.split('<script>')[1].split('</script>')[0];
 const catalog = read('assets/offers-catalog.js');
-const page = read('offres/index.html');
-
-function open(slug, hostname = 'aurelis.ink') {
-  const elements = {}, data = new Map(), events = {};
-  const location = {hostname, search: '?formule=' + slug, assign(url) { this.url = url; }};
-  const document = {
-    addEventListener(name, callback) { events[name] = callback; },
-    getElementById(id) {
-      return elements[id] ??= {value: '', dataset: {}, hidden: true, add(item) { this.value ||= item.id; }};
-    },
-  };
-  const ctx = vm.createContext({
-    document, location, window: { addEventListener() {} }, URLSearchParams,
-    Option: function(label, id) { this.id = id; },
-    sessionStorage: {setItem(key, value) {data.set(key, JSON.parse(value));}},
-  });
-  vm.runInContext(catalog, ctx);
-  vm.runInContext(studio, ctx);
-  return {elements, data, location, events, offers: ctx.window.AurelisOffers};
+function open(slug, hostname='test.vercel.app', replies=[]) {
+  const elements={}, fields={}, requests=[];
+  function element() {
+    return {value:'',children:[],dataset:{},classList:{add(){},remove(){}},
+      appendChild(c){this.children.push(c)},setAttribute(k,v){this[k]=v},focus(){},
+      addEventListener(k,v){this['on'+k]=v},style:{removeProperty(){}}};
+  }
+  for(const [,id] of html.matchAll(/ id="([^"]+)"/g))elements[id]=element();
+  for(const [,key] of html.matchAll(/ name="([^"]+)"/g)) fields[key]=element();
+  const e=elements;
+  Object.assign(e.quote,{elements:Object.assign(Object.values(fields),{namedItem:k=>fields[k]}),reportValidity:()=>true,reset(){}});
+  fields.needs.value='Un projet de site';
+  fields.email.value='test@example.org';
+  fields.consent.checked=true;
+  const location={hostname,protocol:'https:',search:'?formule='+slug};
+  const ctx=vm.createContext({document:{getElementById:id=>e[id],createElement:element},window:{},location,URLSearchParams,crypto:require('node:crypto').webcrypto,AbortSignal,
+    fetch:async(url,settings)=>{requests.push([url,JSON.parse(settings.body)]);return {ok:true,json:async()=>replies.shift()}}});
+  vm.runInContext(catalog,ctx);
+  vm.runInContext(code,ctx);
+  fields.consent.checked=true;
+  return {e,fields,requests,location,submit:()=>e.quote.onsubmit({preventDefault(){}})};
 }
-
-for (const slug of ['essential','signature','prestige','elite']) {
-  test('Studio > ' + slug + ' > demande', () => {
-    assert.ok(page.includes('href="/studio/?formule=' + slug + '"'));
-    const {elements:e, data, location, events, offers} = open(slug);
-    assert.equal(e.price.textContent, offers.byId[slug].priceLabel.fr);
-    assert.equal(e.advanced?.hidden ?? true, true);
-    e.company.value = 'Maison Test';
-    e.activity.value = 'Artisan à Mons';
-    e.details.value = 'Sur commande';
-    e.goal.value = 'Nous contacter';
-    e.theme.value = 'Minéral';
-    events.input();
-    assert.equal(e.name.textContent, 'Maison Test');
-    assert.equal(e.sample.dataset.style, 'Minéral');
-    assert.equal(data.size, 0);
-    e.brief.onsubmit({preventDefault(){}});
-    assert.equal(location.url, '/?formule=' + slug + '#project-form');
-    const draft = data.get('aurelis-studio-brief');
-    assert.equal(draft.offer, slug);
-    assert.equal(draft.company, 'Maison Test');
-    assert.match(draft.needs, /Artisan à Mons/);
+for (const slug of ['essential','signature','prestige']) {
+  test('maquette et brief '+slug,()=>{
+    const {e,fields}=open(slug);
+    assert.ok(read('offres/index.html').includes('/studio/?formule='+slug));
+    assert.equal(e.sample.dataset.tier,slug);
+    assert.equal(e.editor.hidden,false);
+    e.activity.value='Architecte';
+    e.editor.oninput();
+    const art=e.art.innerHTML;
+    e.activity.value='Fleuriste';
+    e.editor.oninput();
+    assert.notEqual(art,e.art.innerHTML);
+    e.continue.onclick();
+    assert.equal(fields.activity.value,'Fleuriste');
+    assert.equal(e.quote.hidden,false);
   });
 }
-test('Une formule inconnue revient au catalogue, le lien de test suit la sélection', () => {
-  const {elements:e, events} = open('inconnue&email=example', 'test.vercel.app');
-  assert.equal(e.offer.value, 'essential');
-  e.offer.value = 'elite';
-  events.change();
-  assert.equal(new URL(e.advanced.href).search, '?formule=elite');
+test('Elite sans prix ni maquette, retour à Essential',()=>{
+  const {e}=open('elite');
+  assert.equal(e.editor.hidden,true);
+  assert.equal(e.quote.hidden,false);
+  assert.match(e.selection.textContent,/Sur devis/);
+  assert.doesNotMatch(e.selection.textContent,/490/);
+  e.tiers.children[0].onclick();
+  assert.equal(e.editor.hidden,false);
+  assert.equal(e.quote.hidden,true);
+});
+test('brouillon sans envoi et sans maquette pour Elite',async()=>{
+  const {location,submit,requests,e}=open('elite');
+  await submit();
+  assert.match(location.href,/^mailto:/);
+  assert.match(e.draft.value,/test@example.org/);
+  assert.doesNotMatch(e.draft.value,/Direction visuelle/);
+  assert.equal(requests.length,0);
+});
+test('e-mail et autorisation requis',async()=>{
+  const {fields,submit,location}=open('elite');
+  fields.email.value='';
+  await submit();
+  assert.equal(location.href,undefined);
+  fields.email.value='test@example.org';
+  fields.consent.checked=false;
+  await submit();
+  assert.equal(location.href,undefined);
+});
+test('refus, nouvelle tentative, double clic et confirmation',async()=>{
+  const {submit,requests,e}=open('elite','aurelis.ink',[{ok:true,accepted:false,id:'test'},{ok:true,accepted:true,id:'test'}]);
+  await submit();
+  assert.match(e.status.textContent,/non confirmé/);
+  await Promise.all([submit(),submit()]);
+  assert.equal(requests.length,2);
+  assert.equal(requests[0][0],'/api/leads');
+  assert.equal(requests[0][1].idempotencyKey,requests[1][1].idempotencyKey);
+  assert.match(e.status.textContent,/enregistrée/);
+});
+test('formule inconnue et préférences de mouvement',()=>{
+  assert.equal(open('autre').e.sample.dataset.tier,'essential');
+  assert.match(html,/prefers-reduced-motion:no-preference/);
 });

@@ -444,7 +444,7 @@ function OfferForm({ offers, selectedOffer, setSelectedOffer }: Props & { select
         </label>
         <label className="aurelis-honeypot" aria-hidden="true">Ne pas remplir<input tabIndex={-1} autoComplete="off" name="companyWebsiteConfirm" /></label>
         {result ? <p className={`aurelis-form-message ${result.ok ? "is-success" : "is-error"}`} role="status">{result.ok ? result.message : result.error}</p> : null}
-        <button className="aurelis-submit" type="submit" disabled={pending || !consent}>{pending ? "Transmission…" : "Envoyer ma demande"}<Arrow /></button>
+        <button className="aurelis-submit" type="submit" disabled={pending || !consent}>{pending ? "Transmission…" : selectedOffer === "Aurelis Elite" ? "Demander un devis" : "Envoyer ma demande"}<Arrow /></button>
         <p className="aurelis-form-note">Votre demande est enregistrée pour qualification humaine. Aucun devis définitif ni envoi automatique.</p>
       </form>
     </div>
@@ -762,10 +762,10 @@ export function AurelisLanding({ offers }: Props) {
               <div className="aurelis-offer-card-top"><span className="aurelis-offer-number">0{index + 1}</span><span>{offer.pages}</span></div>
               <h3 className="aurelis-display">{offer.name.replace("Aurelis ", "")}</h3>
               <p className="aurelis-offer-description">{offer.description}</p>
-              <div className="aurelis-offer-price"><small>{offer.pricePrefix ?? "Tarif catalogue"}</small><strong>{formatPrice(offer.priceEuros)} <sup>€</sup></strong><span>HTVA</span></div>
+              <div className="aurelis-offer-price">{offer.name === "Aurelis Elite" ? <strong>Sur devis</strong> : <><small>{offer.pricePrefix ?? "Tarif catalogue"}</small><strong>{formatPrice(offer.priceEuros)} <sup>€</sup></strong><span>HTVA</span></>}</div>
               <ul>{offer.features.map((feature) => <li key={feature}><span>+</span>{feature}</li>)}</ul>
               {offer.name === "Aurelis Elite" ? <p className="aurelis-offer-followup"><strong>12 mois de suivi offerts.</strong> Points réguliers et recommandations après mise en ligne, selon le devis. Hébergement, maintenance et développements supplémentaires non inclus.</p> : null}
-              <a className="aurelis-offer-link" href={"/studio/?formule=" + offer.name.split(" ").pop()?.toLowerCase()} onClick={() => { window.AurelisAnalytics?.offerClick(offer.name); }}>Démarrer mon projet <Arrow /></a>
+              <a className="aurelis-offer-link" href={"/studio/?formule=" + offer.name.split(" ").pop()?.toLowerCase()} onClick={() => { window.AurelisAnalytics?.offerClick(offer.name); }}>{offer.name === "Aurelis Elite" ? "Demander un devis" : "Démarrer mon projet"} <Arrow /></a>
             </Reveal>
           ))}
         </div>

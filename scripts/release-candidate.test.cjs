@@ -23,7 +23,7 @@ test("the production candidate drops preview gates without touching the live hom
   assert.match(html, /990/);
   assert.match(html, /2[\s\u202f\u00a0]?490/);
   assert.match(html, /4[\s\u202f\u00a0]?490/);
-  assert.match(html, /7[\s\u202f\u00a0]?490/);
+  assert.match(html, /Sur devis/);
   assert.match(html, /\/api\/leads|lead-funnel\.js/);
   assert.match(html, /12 mois de suivi régulier offerts après mise en ligne/);
   assert.match(html, /12 mois de suivi offerts/);

@@ -46,7 +46,7 @@ test('desktop keeps cinematic scenes, magnetic interaction, portfolio and offer 
   await expect(page.locator('.pin-spacer')).toHaveCount(7);
   await expect(page.locator('.aurelis-territory-card')).toHaveCount(3);
   await expect(page.locator('.aurelis-real-work-card')).toHaveCount(3);
-  await expect(page.locator('.aurelis-offer-price strong')).toHaveText(['990 €', '2 490 €', '4 490 €', '7 490 €']);
+  await expect(page.locator('.aurelis-offer-price strong')).toHaveText(['990 €', '2 490 €', '4 490 €', 'Sur devis']);
   const filament = page.locator('.aurelis-filament--intro');
   const initial = await filament.evaluate((el) => getComputedStyle(el).transform);
   await page.evaluate(() => window.scrollTo(0, 300));

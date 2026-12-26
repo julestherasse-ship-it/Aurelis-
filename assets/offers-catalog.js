@@ -195,8 +195,8 @@
       featured: false,
       price: { amount: 7490, from: true },
       priceLabel: {
-        fr: "À partir de 7 490 € HTVA",
-        en: "From €7,490 excl. VAT",
+        fr: "Sur devis",
+        en: "By quotation",
       },
       positioning: {
         fr: "Votre projet, sans les limites d’une solution standard.",
