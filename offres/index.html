@@ -1099,7 +1099,7 @@ body.atelier .footer,
         <a href="/#services">Pourquoi Aurelis</a>
         <a href="/#audit">Audit gratuit</a>
         <a href="/#contact">Contact</a>
-        <a href="/#offres" class="nav-cta" data-lead-open="1" data-track-cta="offres_nav_creer">Créer mon site</a>
+        <a href="/studio/" class="nav-cta" data-studio-open="1" data-track-cta="offres_nav_creer">Créer mon site</a>
       </nav>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -1109,7 +1109,7 @@ body.atelier .footer,
     <div class="container reveal">
       <div class="label label-center">Offres Aurelis</div>
       <h1 class="title">L'offre juste pour votre <em>niveau d'ambition</em></h1>
-      <p class="desc desc-center">Quatre formules claires, une même exigence de design et de performance. Sélectionnez celle qui vous correspond — votre choix sera repris dans le formulaire de contact.</p>
+      <p class="desc desc-center">Quatre formules claires, une même exigence de design et de performance. Sélectionnez celle qui vous correspond — votre choix sera repris dans Aurelis Studio.</p>
     </div>
   </section>
 
@@ -1135,7 +1135,7 @@ body.atelier .footer,
           </ul>
           <div class="pricing-actions">
             <button type="button" class="pricing-pick">Sélectionner</button>
-            <a href="#" class="btn btn-ghost pricing-cta" data-offer="Aurelis Essential" data-price="990 € HTVA" data-lead-open="1">Démarrer mon projet</a>
+            <a href="/studio/?formule=essential" class="btn btn-ghost pricing-cta" data-offer="Aurelis Essential" data-price="990 € HTVA" data-studio-open="1">Démarrer mon projet</a>
           </div>
         </article>
 
@@ -1156,7 +1156,7 @@ body.atelier .footer,
           </ul>
           <div class="pricing-actions">
             <button type="button" class="pricing-pick">Sélectionner</button>
-            <a href="#" class="btn btn-ghost pricing-cta" data-offer="Aurelis Signature" data-price="2 490 € HTVA" data-lead-open="1">Démarrer mon projet</a>
+            <a href="/studio/?formule=signature" class="btn btn-ghost pricing-cta" data-offer="Aurelis Signature" data-price="2 490 € HTVA" data-studio-open="1">Démarrer mon projet</a>
           </div>
         </article>
 
@@ -1179,7 +1179,7 @@ body.atelier .footer,
           </ul>
           <div class="pricing-actions">
             <button type="button" class="pricing-pick">Sélectionner</button>
-            <a href="#" class="btn btn-gold pricing-cta" data-offer="Aurelis Prestige" data-price="4 490 € HTVA" data-lead-open="1">Démarrer mon projet</a>
+            <a href="/studio/?formule=prestige" class="btn btn-gold pricing-cta" data-offer="Aurelis Prestige" data-price="4 490 € HTVA" data-studio-open="1">Démarrer mon projet</a>
           </div>
         </article>
 
@@ -1202,7 +1202,7 @@ body.atelier .footer,
           </ul>
           <div class="pricing-actions">
             <button type="button" class="pricing-pick">Sélectionner</button>
-            <a href="#" class="btn btn-ghost pricing-cta" data-offer="Aurelis Elite" data-price="À partir de 7 490 € HTVA" data-lead-open="1">Démarrer mon projet</a>
+            <a href="/studio/?formule=elite" class="btn btn-ghost pricing-cta" data-offer="Aurelis Elite" data-price="À partir de 7 490 € HTVA" data-studio-open="1">Démarrer mon projet</a>
           </div>
         </article>
       </div>
@@ -1383,7 +1383,7 @@ body.atelier .footer,
         <h2 class="title">Prêt à démarrer votre <em>projet</em> ?</h2>
         <p class="desc desc-center">Sélectionnez une offre, ou demandez un audit gratuit si vous avez déjà un site. Réponse humaine sous 24&nbsp;h.</p>
         <div style="display:flex;flex-wrap:wrap;gap:.85rem;justify-content:center">
-          <a href="#" class="btn btn-gold" id="finalCta" data-lead-open="1" data-track-cta="offres_final_creer">Démarrer mon projet</a>
+          <a href="/studio/" class="btn btn-gold" id="finalCta" data-studio-open="1" data-track-cta="offres_final_creer">Démarrer mon projet</a>
           <a href="/#audit" class="btn btn-ghost" data-audit-open="1" data-track-cta="offres_final_audit">Audit gratuit</a>
         </div>
       </div>
@@ -1398,7 +1398,7 @@ body.atelier .footer,
       </div>
       <div class="selection-bar-actions">
         <button type="button" class="btn btn-ghost" id="selectionClear">Changer</button>
-        <a href="#" class="btn btn-gold" id="selectionCta" data-lead-open="1">Démarrer mon projet</a>
+        <a href="/studio/" class="btn btn-gold" id="selectionCta" data-studio-open="1">Démarrer mon projet</a>
       </div>
     </div>
   </div>
@@ -1512,6 +1512,8 @@ body.atelier .footer,
           if (pick) pick.textContent = on ? 'Sélectionnée' : 'Sélectionner';
         });
 
+        const link = card.querySelector('a[data-studio-open]');
+        selectionCta.href = finalCta.href = link ? link.href : '/studio/';
         persistOffer(selectedOffer, price);
         selectionName.textContent = selectedOffer + (price ? ' — ' + price : '');
         bar.hidden = false;
@@ -1524,6 +1526,7 @@ body.atelier .footer,
       }
 
       function clearSelection() {
+        selectionCta.href = finalCta.href = '/studio/';
         selectedOffer = null;
         cards.forEach(function (c) {
           c.classList.remove('is-selected');
@@ -1551,6 +1554,7 @@ body.atelier .footer,
         });
 
         card.addEventListener('keydown', function (e) {
+          if (e.target.closest('a,button')) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             selectOffer(card);

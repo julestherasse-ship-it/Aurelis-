@@ -21,7 +21,7 @@ type Offer = {
 type Props = { offers: Offer[] };
 
 const navItems = [
-  ["Studio", "#studio"],
+  ["Studio", "/studio/"],
   ["Réalisations", "#realisations"],
   ["Territoires", "#territoires"],
   ["Expertise", "#expertise"],
@@ -454,6 +454,28 @@ function OfferForm({ offers, selectedOffer, setSelectedOffer }: Props & { select
 export function AurelisLanding({ offers }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedOffer, setSelectedOffer] = useState(offers[1]?.name ?? offers[0]?.name ?? "Aurelis Signature");
+  useLayoutEffect(() => {
+    const slug = new URLSearchParams(location.search).get("formule");
+    const offer = offers.find(item => item.name.split(" ").pop()?.toLowerCase() === slug);
+    if (!offer || location.hash !== "#project-form") return;
+    setSelectedOffer(offer.name);
+    const form = document.querySelector<HTMLFormElement>("#project-form");
+    if (!form) return;
+    try {
+      const draft = JSON.parse(sessionStorage.getItem("aurelis-studio-brief") || "null");
+      if (draft?.offer === slug && typeof draft.company === "string" && typeof draft.needs === "string") {
+        for (const key of ["company", "needs"] as const) {
+          const field = form.elements.namedItem(key);
+          if ((field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) && !field.value) {
+            field.value = draft[key];
+          }
+        }
+        sessionStorage.removeItem("aurelis-studio-brief");
+      }
+    } catch { /* La formule reste utilisable sans stockage. */ }
+    const frame = requestAnimationFrame(() => form.scrollIntoView({block: "center"}));
+    return () => cancelAnimationFrame(frame);
+  }, [offers]);
   const [orbitPaused, setOrbitPaused] = useState(false);
 
   useLayoutEffect(() => {
@@ -577,7 +599,7 @@ export function AurelisLanding({ offers }: Props) {
           <h1 id="hero-title" className="aurelis-display aurelis-hero-title"><span>Le digital</span><span className="aurelis-hero-italic">avec une</span><span>signature.</span></h1>
           <div className="aurelis-hero-bottom">
             <p className="aurelis-hero-copy">Nous imaginons des expériences numériques qui donnent à votre entreprise une présence claire, singulière et prête pour la suite.</p>
-            <div className="aurelis-hero-actions"><a className="aurelis-button aurelis-button-gold aurelis-magnetic" href="#contact">Définir un projet <Arrow /></a><a className="aurelis-text-link" href="#studio">Découvrir Aurelis <Arrow /></a></div>
+            <div className="aurelis-hero-actions"><a className="aurelis-button aurelis-button-gold aurelis-magnetic" href="/studio/">Démarrer mon projet <Arrow /></a><a className="aurelis-text-link" href="#studio">Découvrir Aurelis <Arrow /></a></div>
           </div>
         </div>
         <div className="aurelis-scroll-cue" aria-hidden="true"><span />Faire défiler</div>
@@ -743,7 +765,7 @@ export function AurelisLanding({ offers }: Props) {
               <div className="aurelis-offer-price"><small>{offer.pricePrefix ?? "Tarif catalogue"}</small><strong>{formatPrice(offer.priceEuros)} <sup>€</sup></strong><span>HTVA</span></div>
               <ul>{offer.features.map((feature) => <li key={feature}><span>+</span>{feature}</li>)}</ul>
               {offer.name === "Aurelis Elite" ? <p className="aurelis-offer-followup"><strong>12 mois de suivi offerts.</strong> Points réguliers et recommandations après mise en ligne, selon le devis. Hébergement, maintenance et développements supplémentaires non inclus.</p> : null}
-              <a className="aurelis-offer-link" href="#project-form" onClick={() => { setSelectedOffer(offer.name); window.AurelisAnalytics?.offerClick(offer.name); }}>Parler de cette formule <Arrow /></a>
+              <a className="aurelis-offer-link" href={"/studio/?formule=" + offer.name.split(" ").pop()?.toLowerCase()} onClick={() => { window.AurelisAnalytics?.offerClick(offer.name); }}>Démarrer mon projet <Arrow /></a>
             </Reveal>
           ))}
         </div>
@@ -767,7 +789,7 @@ export function AurelisLanding({ offers }: Props) {
           <SignatureFilament id="finale" className="aurelis-filament--finale" />
           <div className="aurelis-finale-brand" aria-hidden="true"><Mark /><span>AURELIS</span></div>
           <div className="aurelis-contact-top"><p className="aurelis-kicker">06 — L’impulsion suivante</p><span className="aurelis-contact-count">AURELIS / 2026</span></div>
-          <Reveal className="aurelis-contact-heading"><h2 id="contact-title" className="aurelis-display"><span className="aurelis-final-line"><span>DONNONS VIE</span></span>{" "}<span className="aurelis-final-line"><span><em>À VOTRE AMBITION.</em></span></span></h2><a className="aurelis-button aurelis-button-gold aurelis-final-cta aurelis-magnetic" href="#project-form">Démarrer un projet <Arrow /></a></Reveal>
+          <Reveal className="aurelis-contact-heading"><h2 id="contact-title" className="aurelis-display"><span className="aurelis-final-line"><span>DONNONS VIE</span></span>{" "}<span className="aurelis-final-line"><span><em>À VOTRE AMBITION.</em></span></span></h2><a className="aurelis-button aurelis-button-gold aurelis-final-cta aurelis-magnetic" href="/studio/">Démarrer mon projet <Arrow /></a></Reveal>
         </div>
         <Reveal className="aurelis-contact-form-wrap aurelis-reveal-slow"><OfferForm offers={offers} selectedOffer={selectedOffer} setSelectedOffer={setSelectedOffer} /></Reveal>
       </section>

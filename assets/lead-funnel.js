@@ -699,6 +699,11 @@
       ".pricing-cta, #selectionCta, #finalCta, [data-lead-open], [data-appointment], [data-audit-open]",
     );
     if (!target) return;
+    if (target.hasAttribute("data-studio-open")) {
+      var selected = offerFromElement(target);
+      if (selected && window.AurelisAnalytics) window.AurelisAnalytics.offerClick(selected.offer);
+      return;
+    }
     var isAudit = target.hasAttribute("data-audit-open");
     var info = offerFromElement(target);
     if (!info && !isAudit) {

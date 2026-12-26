@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aurelis Studio · Maquette gratuite</title>
+<script src="/assets/offers-catalog.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0a;color:#f5f2ea;font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1320px;margin:auto;padding:24px 5%}header,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #34312c;font-size:14px}a{color:inherit;text-underline-offset:4px}
+.brand,small{font:600 11px/1.5 system-ui;letter-spacing:.18em;text-transform:uppercase;color:#e3c381;text-decoration:none}
+main{display:grid;grid-template-columns: minmax(280px, .78fr) minmax(0,1.52fr);gap:6%;padding-top:5vh}
+h1{font:normal clamp(38px,4vw,62px)/1.04 Georgia;letter-spacing:-.045em;margin:12px 0 24px}
+label{display:block;color:#ded9cd;font-size:14px;margin-bottom:16px}
+input,select,textarea,button{display:block;color:inherit;background:#151513;border:1px solid #49453b;border-radius:9px;font:inherit;font-size:16px;width:100%;margin-top:7px;padding:12px}
+textarea{resize:vertical}button{background:#e5c586;color:#171205;cursor:pointer;font-weight:650}button:hover{background:#ffdfa1}
+:focus-visible{outline:2px solid #ffe4a8;outline-offset:3px}
+aside{min-width:0}.bar{padding:14px 0;color:#b9b5ad;font-size:13px}.bar:before{content:"● ● ●";font-size:10px;letter-spacing:2px;color:#98876a}
+article{--ink:#30251d;--paper:#f0e5d2;--tone:#b8693b;position:relative;isolation:isolate;overflow:hidden;padding:5%;background:var(--paper);color:var(--ink);border-radius:16px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:anywhere}
+article[data-style="Minéral"]{--ink:#eef3ff;--paper:#162236;--tone:#879ec9}
+article[data-style="Botanique"]{--ink:#123727;--paper:#e2ebdd;--tone:#659573}
+svg{position:absolute;width:60%;right:-10%;bottom:-10%;z-index:-1;color:var(--tone)}
+.row{font-size:13px}.row b{max-width:65%}h2{font:normal clamp(32px,4vw,62px)/1.02 Georgia;letter-spacing:-.045em;margin:52px 0 14px;max-width:75%}
+article p{max-width:63%;font-size:15px;white-space:pre-line}article span{display:inline-block;background:var(--ink);color:var(--paper);border-radius:40px;padding:10px 18px;font-size:13px;margin:18px 0;width:fit-content}
+.note{font-size:14px;color:#c1bdb4}#price{color:#e5c586}#advanced{display:block;margin:20px 0}#advanced[hidden]{display:none}
+@media(max-width:820px){main{display:block;padding:24px 5%}article{min-height:320px}header{font-size:13px}article p{max-width:80%}svg{opacity:.55}aside{margin-top:20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Aurelis / Studio</a><a href="/offres/">Comparer les offres</a></header>
+<main>
+<form id="brief">
+<small>Maquette gratuite</small>
+<h1>Imaginez votre accueil.</h1>
+<label>Votre entreprise<input id="company" required maxlength="70" pattern=".*\S.*" placeholder="Maison Sola" autocomplete="organization"></label>
+<label>Votre activité<input id="activity" required maxlength="90" pattern=".*\S.*" placeholder="Pâtisserie artisanale à Mons"></label>
+<label>Votre spécialité<textarea id="details" maxlength="240" rows="2" placeholder="Tartes de saison et gâteaux sur commande"></textarea></label>
+<label>Ambiance<select id="theme"><option>Terracotta</option><option>Minéral</option><option>Botanique</option></select></label>
+<label>Objectif<select id="goal"><option>Nous contacter</option><option>Réserver une table</option><option>Prendre rendez-vous</option><option>Demander un devis</option></select></label>
+<button type="button" id="view">Voir mon aperçu ↓</button>
+</form>
+<aside id="preview" tabindex="-1">
+<div class="bar">Aperçu en direct · Exemple modifiable</div>
+<article id="sample">
+<svg viewBox="0 0 360 470" aria-hidden="true">
+<defs><linearGradient id="wash" x1="0" x2="1" y2=".6"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".2"/></linearGradient></defs>
+<path d="M10 470V190a170 170 0 0 1 340 0v280" fill="url(#wash)"/>
+<circle cx="185" cy="170" r="95" fill="none" stroke="var(--paper)"/>
+<path d="M45 470V295a130 130 0 0 1 260 0v175" fill="url(#wash)"/>
+<path d="M90 470V355a90 90 0 0 1 180 0v115" fill="var(--paper)" opacity=".58"/>
+</svg>
+<div class="row"><b id="name"></b> <div>Contact ↗</div></div>
+<div><h2 id="title"></h2><p id="description"></p><span id="action"></span></div>
+</article>
+<p class="note">Cette maquette utilise un modèle et vos textes. Rien n’est envoyé pendant la personnalisation.</p>
+<label>Votre formule<select id="offer" form="brief"></select></label>
+<div id="price" role="status"></div>
+<button type="submit" form="brief">Continuer vers ma demande →</button>
+<p class="note">Vous pourrez relire votre demande avant de l’envoyer. Aucun paiement à cette étape.</p>
+<a id="advanced" hidden rel="noreferrer" target="_blank">Tester le moteur Studio avec cette formule (accès Vercel requis) ↗</a>
+<noscript>Activez JavaScript ou <a href="/#project-form">contactez Aurelis</a>.</noscript>
+</aside>
+</main>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const offers = window.AurelisOffers.list;
+  const select = byId('offer');
+  for (const offer of offers) select.add(new Option(offer.name, offer.id));
+  const requested = new URLSearchParams(location.search).get('formule');
+  if (offers.some(o => o.id === requested)) select.value = requested;
+  const value = id => byId(id).value.trim();
+  function render() {
+    const offer = offers.find(o => o.id === select.value);
+    byId('name').textContent = value('company') || 'Maison Sola';
+    byId('title').textContent = value('activity') || 'Pâtisserie artisanale à Mons';
+    byId('description').textContent = value('details') || (value('activity') ? '' : 'Tartes de saison et gâteaux sur commande.');
+    byId('sample').dataset.style = value('theme');
+    byId('action').textContent = value('goal') + ' ↗';
+    byId('price').textContent = offer.priceLabel.fr;
+    if (location.hostname.endsWith('.vercel.app')) {
+      byId('advanced').href = 'https://aurelis-ai-staging-kbh10hi0v-julestherasse-9969s-projects.vercel.app/studio?formule=' + offer.id;
+      byId('advanced').hidden = false;
+    }
+  }
+  document.addEventListener('input', render);
+  document.addEventListener('change', render);
+  window.addEventListener('pageshow', render);
+  render();
+  byId('view').onclick = () => {
+    byId('preview').focus({preventScroll:true});
+    byId('preview').scrollIntoView();
+  };
+  byId('brief').onsubmit = event => {
+    event.preventDefault();
+    const needs = [value('activity'),value('details'),'Ambiance souhaitée : '+value('theme'),'Objectif : '+value('goal')].filter(Boolean).join('\n');
+    try {
+      sessionStorage.setItem('aurelis-studio-brief', JSON.stringify({company:value('company'),needs,offer:select.value}));
+    } catch {
+      if (!confirm('Le stockage est désactivé. Seule la formule sera reprise. Continuer ?')) return;
+    }
+    location.assign('/?formule='+select.value+'#project-form');
+  };
+})();
+</script>
+</body></html>

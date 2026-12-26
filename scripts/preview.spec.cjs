@@ -55,8 +55,8 @@ test('desktop keeps cinematic scenes, magnetic interaction, portfolio and offer 
   await button.scrollIntoViewIfNeeded();
   await button.hover({ position: { x: 10, y: 10 } });
   await expect.poll(() => button.evaluate((el) => Math.abs(new DOMMatrixReadOnly(getComputedStyle(el).transform).e))).toBeGreaterThan(.2);
-  await page.locator('.aurelis-offer-card').nth(2).getByRole('link', { name: 'Parler de cette formule' }).click();
-  await expect(page.locator('input[name="offer-choice"][value="Aurelis Prestige"]')).toBeChecked();
+  await expect(page.locator('.aurelis-offer-card').nth(2).getByRole('link', { name: 'Démarrer mon projet' }))
+    .toHaveAttribute('href', '/studio/?formule=prestige');
   expect(errors).toEqual([]);
 });
 
