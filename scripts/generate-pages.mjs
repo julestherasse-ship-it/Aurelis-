@@ -37,7 +37,7 @@ const OFFERS = [
   { name: "Aurelis Essential", priceFr: "990 € HTVA", priceEn: "€990 excl. VAT", tier: "01" },
   { name: "Aurelis Signature", priceFr: "2 490 € HTVA", priceEn: "€2,490 excl. VAT", tier: "02" },
   { name: "Aurelis Prestige", priceFr: "4 490 € HTVA", priceEn: "€4,490 excl. VAT", tier: "03", featured: true },
-  { name: "Aurelis Elite", priceFr: "À partir de 7 490 € HTVA", priceEn: "From €7,490 excl. VAT", tier: "04" },
+  { name: "Aurelis Elite", priceFr: "Sur devis", priceEn: "By quotation", tier: "04" },
 ];
 
 function esc(s) {
@@ -278,12 +278,14 @@ function offersBlock(lang, names) {
   return list
     .map((o) => {
       const price = lang === "en" ? o.priceEn : o.priceFr;
-      const cta = lang === "en" ? "Start my project" : "Démarrer mon projet";
+      const elite = o.name === "Aurelis Elite";
+      const cta = elite ? (lang === "en" ? "Request a quote" : "Demander un devis")
+        : (lang === "en" ? "Start my project" : "Démarrer mon projet");
       return `<article class="pricing-card${o.featured ? " pricing-card--featured" : ""} reveal">
       <div class="pricing-tier">${o.tier}</div>
       <h3 class="pricing-name">${o.name}</h3>
       <div class="pricing-price">${esc(price)}</div>
-      <a href="#" class="btn ${o.featured ? "btn-gold" : "btn-ghost"} pricing-cta" data-offer="${o.name}" data-price="${esc(price)}" data-lead-open="1">${cta}</a>
+      <a href="${elite ? "/studio/?formule=elite" : "#"}" class="btn ${o.featured ? "btn-gold" : "btn-ghost"} pricing-cta" data-offer="${o.name}" data-price="${esc(price)}" data-${elite ? "studio" : "lead"}-open="1">${cta}</a>
     </article>`;
     })
     .join("");
