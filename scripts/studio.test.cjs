@@ -9,7 +9,7 @@ const catalog = read('assets/offers-catalog.js');
 function open(slug, hostname='test.vercel.app', replies=[]) {
   const elements={}, fields={}, requests=[];
   function element() {
-    return {value:'',children:[],dataset:{},classList:{add(){},remove(){}},
+    return {value:'',children:[],set textContent(v){this.children=[];this.text=v},get textContent(){return this.text},dataset:{},classList:{add(){},remove(){}},
       appendChild(c){this.children.push(c)},setAttribute(k,v){this[k]=v},focus(){},
       addEventListener(k,v){this['on'+k]=v},style:{removeProperty(){}}};
   }
@@ -86,4 +86,35 @@ test('refus, nouvelle tentative, double clic et confirmation',async()=>{
 test('formule inconnue et préférences de mouvement',()=>{
   assert.equal(open('autre').e.sample.dataset.tier,'essential');
   assert.match(html,/prefers-reduced-motion:no-preference/);
+});
+for(const [tier,names] of Object.entries({signature:['Gravure','Soleil','Pétales'],prestige:['Sculpture','Galaxie','Aurore','Relief']})){
+  for(const [index,name] of names.entries()){
+    test(tier+' / '+name+' rejoint le devis',async()=>{
+      const {e,fields,submit}=open(tier);
+      assert.equal(e.variants.children.length,names.length);
+      e.company.value='Maison Test';
+      e.variants.children[index].onclick();
+      assert.equal(e.variants.children[index]['aria-pressed'],'true');
+      e.continue.onclick();
+      assert.ok(e.selection.textContent.includes('Animation '+name));
+      assert.equal(fields.company.value,'Maison Test');
+      fields.consent.checked=true;
+      await submit();
+      assert.ok(e.draft.value.includes('Animation choisie : '+name));
+    });
+  }
+}
+test('choix distincts par formule, sans report sur Elite',async()=>{
+  const {e,fields,submit}=open('signature');
+  e.variants.children[2].onclick();
+  e.tiers.children[2].onclick();
+  e.variants.children[1].onclick();
+  e.tiers.children[1].onclick();
+  assert.equal(e.sample.dataset.effect,'petals');
+  e.tiers.children[2].onclick();
+  assert.equal(e.sample.dataset.effect,'galaxy');
+  e.tiers.children[3].onclick();
+  fields.consent.checked=true;
+  await submit();
+  assert.doesNotMatch(e.draft.value,/Animation choisie/);
 });
