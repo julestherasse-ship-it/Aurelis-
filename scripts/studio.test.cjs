@@ -36,10 +36,10 @@ for (const slug of ['essential','signature','prestige']) {
     assert.equal(e.editor.hidden,false);
     e.activity.value='Architecte';
     e.editor.oninput();
-    const art=e.art.innerHTML;
+    const art=e.motif.innerHTML;
     e.activity.value='Fleuriste';
     e.editor.oninput();
-    assert.notEqual(art,e.art.innerHTML);
+    assert.notEqual(art,e.motif.innerHTML);
     e.continue.onclick();
     assert.equal(fields.activity.value,'Fleuriste');
     assert.equal(e.quote.hidden,false);

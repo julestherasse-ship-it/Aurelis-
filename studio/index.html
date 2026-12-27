@@ -52,19 +52,62 @@ svg{width:100%;display:block;max-height:100%}
 #sample[data-tier=prestige] #action{color:var(--ink);background:var(--light);text-shadow:none}
 #sample[data-tier=prestige] footer{border-top:1px solid currentColor;padding-top:15px;max-width:100%}
 #sample[data-tier=prestige] #art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink),transparent 82%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sample[data-tier=essential] #scene{display:none}
+#sample[data-tier=signature] #art{height:clamp(210px,34cqw,390px);border-radius:48% 48% 4px 4px / 34% 34% 4px 4px;background:radial-gradient(ellipse at 50% 125%,var(--light),var(--tone) 56%,var(--ink));display:grid;place-items:center}
+#sample[data-tier=signature] svg{position:relative;width:auto;height:80%;max-width:85%;filter:drop-shadow(0 14px 14px #200b044a)}
+#sample[data-tier=signature] #art:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 36%,#fff5dc48,transparent 64%);transform:translateX(110%)}
+#sample[data-tier=signature] .row b{font:italic 1.45em Georgia;letter-spacing:-.03em}
+#sample[data-tier=signature] .copy{margin:18px auto 0}
+#sample[data-tier=signature] h2{font-size:clamp(30px,6.6cqw,90px);line-height:1.04}
+#sample[data-tier=signature] #action{border-radius:4px;letter-spacing:.04em}
+#sample[data-tier=prestige]{background:#08090b;color:#fffaf0;min-height:clamp(500px,54vw,730px);padding:5.5%}
+#sample[data-tier=prestige] #art{background:radial-gradient(ellipse at 77% 43%,color-mix(in srgb,var(--tone) 45%,#09090a),transparent 63%),#08090b}
+#sample[data-tier=prestige] #art:after{background:linear-gradient(90deg,#06070cc9,transparent 71%),linear-gradient(0deg,#07070a9c,transparent 35%)}
+#sample[data-tier=prestige] svg{display:none}
+#sample[data-tier=prestige] .copy{max-width:68%;margin:12% 0 6%;text-shadow:0 3px 22px #0008}
+#sample[data-tier=prestige] h2{font-size:clamp(30px,7.6cqw,110px);line-height:1.01;text-wrap:balance;letter-spacing:-.055em}
+#sample[data-tier=prestige] .row b{letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+#sample[data-tier=prestige] .row div{color:var(--light)}
+#sample[data-tier=prestige] #action{background:transparent;color:var(--light);border:1px solid currentColor}
+#sample[data-tier=prestige] footer{color:var(--light);border-color:#ffffff42}
+#sample[data-tier=prestige] footer:after{content:"✦";float:right}
+#sample[data-tier=prestige] .word{display:inline-block;max-width:100%;vertical-align:bottom}
+#sample[data-tier=prestige] .word:nth-child(2){font:italic 1.05em/.97 Georgia;text-transform:none;color:var(--light)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+#stage.expanded{position:fixed;inset:0;z-index:90;overflow:auto;background:#090909;padding:14px 4vw 30px}
+body:has(.expanded){overflow:hidden}
+#stage.expanded #sample{min-height:calc(100dvh - 110px);max-width:1600px;margin:auto}
+#stage.expanded #sample[data-tier=signature] #art{height:clamp(200px,38vh,510px)}
+#stage.expanded #sample[data-tier=signature]{padding:0 5% 3%}
+#stage.expanded #sample[data-tier=prestige] .copy{margin:5% 0}
+#stage.expanded .note,#stage.expanded #continue{display:none}
+@container(max-width:480px){
+ #sample[data-tier=prestige] .copy{max-width:100%;margin-top:52%}
+ #sample[data-tier=prestige] .copy p{max-width:95%}
+ #sample[data-tier=prestige] h2{font-size:10cqw}
+}
 @keyframes rise{from{opacity:0;transform:translateY(15px)}}
-@keyframes open{from{clip-path:inset(48% 0)}to{clip-path:inset(0)}}
-@keyframes reveal{from{clip-path:inset(0 100% 0 0);transform:translateX(-22px)}to{clip-path:inset(0)}}
-@keyframes breathe{from{transform:scale(.92) rotate(-5deg)}to{transform:scale(1.09) rotate(5deg)}}
+@keyframes aperture{from{clip-path:inset(48% 48% round 50%)}40%{clip-path:inset(0 33% round 50%)}to{clip-path:inset(0 round 0)}}
+@keyframes porcelain{from{opacity:0;transform:translateY(25%) scale(.6) rotate(-35deg)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes ink{from{clip-path:inset(0 100% 0 0);transform:translateY(12px)}to{clip-path:inset(0)}}
+@keyframes focusIn{from{opacity:0;transform:perspective(500px) translate3d(0,40px,-90px) rotateX(-45deg);filter:blur(9px)}to{transform:none;filter:none;opacity:1}}
+@keyframes curtain{from{clip-path:inset(49.9% 0)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:no-preference){
-.play .copy{animation:rise .45s both}
-.play[data-tier=signature] #art{animation:open .8s both}
-.play[data-tier=signature] .copy{animation:rise .65s .22s both}
-.play:not([data-tier=essential]) #action{animation:rise .5s .55s both}
-.play[data-tier=prestige] .copy{animation:reveal 1s both}
-.play[data-tier=prestige] svg{animation:breathe 4s ease-in-out alternate 2}
-.play[data-tier=prestige] footer{animation:reveal 1s .4s both}
-.play[data-tier=prestige] #art{transform:translate(var(--x,0),var(--y,0)) scale(1.06);transition:transform .35s ease-out}
+.play[data-tier=essential] .copy{animation:rise .45s both}
+.play[data-tier=signature] #art{animation:aperture 1.4s cubic-bezier(.4,0,.1,1) both}
+.play[data-tier=signature] #art svg{animation:porcelain 1.35s .28s cubic-bezier(.2,.8,.2,1) both}
+.play[data-tier=signature] #art:after{animation:sweep 1.45s 1s both}
+.play[data-tier=signature] h2{animation:ink 1.1s .55s cubic-bezier(.35,.05,.2,1) both}
+.play[data-tier=signature] p{animation:rise .75s 1s both}
+.play[data-tier=prestige] #art{animation:curtain 1.15s cubic-bezier(.6,0,.15,1) both}
+.play[data-tier=prestige] .word{animation:focusIn .85s calc(.28s + var(--n)*.105s) cubic-bezier(.16,.76,.22,1) backwards}
+.play[data-tier=prestige] p{animation:rise .8s 1s both}
+.play[data-tier=prestige] footer{animation:ink 1.1s 1.1s both}
+.play:not([data-tier=essential]) #action{animation:rise .7s 1.2s both}
+.play:not([data-tier=essential]) .row{animation:rise .8s .18s both}
+.paused *,.paused *:after{animation-play-state:paused!important}
 }
 #quote{max-width:870px;margin:0 auto 60px;padding:clamp(18px,4vw,48px);background:#141412;border:1px solid var(--line);border-radius:16px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.check{display:flex;align-items:flex-start;gap:10px}.check input{width:auto;accent-color:var(--gold)}
@@ -86,11 +129,11 @@ svg{width:100%;display:block;max-height:100%}
 <label>Palette<select id="theme"><option>Terracotta</option><option>Minéral</option><option>Botanique</option></select></label>
 <label>Objectif<select id="goal"><option>Nous contacter</option><option>Réserver une table</option><option>Prendre rendez-vous</option><option>Demander un devis</option></select></label>
 </div>
-<div>
-<div class="toolbar"><span id="motion"></span><button id="replay" type="button">↻ Rejouer l’animation</button></div>
+<div id="stage">
+<div class="toolbar"><span id="motion"></span><div class="tools"><button id="replay" type="button">↻ Rejouer</button><button type="button" id="pause">Pause</button><button type="button" id="expand" aria-expanded="false">Agrandir ↗</button></div></div>
 <article id="sample">
 <div class="row"><b id="name"></b><div>CONTACT ↗</div></div>
-<div id="art" aria-hidden="true"></div>
+<div id="art" aria-hidden="true"><canvas id="scene"></canvas><div id="motif" style="display:contents"></div></div>
 <div class="copy"><h2 id="title"></h2><p id="description"></p><span id="action"></span></div>
 <footer id="foot"></footer>
 </article>
@@ -140,7 +183,7 @@ svg{width:100%;display:block;max-height:100%}
     Nature: '<circle r="166" fill="var(--light)"/>'+Array.from({length:11},(_,i)=>'<path d="M0 0Q-86 -67 0 -190Q74 -84 0 0" fill="'+(i%2?'var(--paper)':'var(--ink)')+'" transform="rotate('+i*360/11+')"/>').join('')+'<circle r="47" fill="var(--tone)"/><circle r="30" fill="var(--light)"/>',
     Abstrait: Array.from({length:32},(_,i)=>'<ellipse rx="186" ry="76" stroke="var(--light)" stroke-width="1.6" fill="none" transform="rotate('+i*5.625+')"/>').join('')
   };
-  const labels = {essential:'Entrée en douceur',signature:'Ouverture panoramique et apparition en séquence',prestige:'Révélation cinématique et parallaxe au pointeur'};
+  const labels = {essential:'Entrée en douceur',signature:'Signature · Gravure en mouvement',prestige:'Prestige · Sculpture interactive'};
   let offer, busy = false, previousArt, attempt;
   const imported = {};
   function industry() {
@@ -154,30 +197,196 @@ svg{width:100%;display:block;max-height:100%}
   function draw() {
     const art = industry();
     if (previousArt !== art) {
-      $('art').innerHTML = '<svg viewBox="-220 -220 440 440" aria-hidden="true"><g>'+plates[art]+'</g></svg>';
+      $('motif').innerHTML = '<svg viewBox="-220 -220 440 440" aria-hidden="true"><g>'+plates[art]+'</g></svg>';
       previousArt = art;
     }
     $('sample').dataset.style = $('theme').value;
     $('name').textContent = $('company').value.trim() || 'Maison Sola';
-    $('title').textContent = $('activity').value.trim() || 'Pâtisserie artisanale à Mons';
+    const title=$('activity').value.trim() || 'Pâtisserie artisanale à Mons';
+    const titleKey=offer.id+'|'+title;
+    if ($('title').dataset.key!==titleKey) {
+      $('title').dataset.key=titleKey;
+      $('title').textContent=title;
+      if (offer.id==='prestige' && $('title').replaceChildren) {
+        $('title').replaceChildren();
+        title.split(/\s+/).forEach((word,index)=>{
+          const span=document.createElement('span');
+          span.className='word';
+          span.style.setProperty('--n',Math.min(index,7));
+          span.textContent=word;
+          $('title').append(span,' ');
+        });
+      }
+    }
+    if (paused||motion?.matches)refresh();
     $('description').textContent = $('details').value.trim() || ($('activity').value.trim() ? '' : 'Tartes de saison et gâteaux sur commande.');
     $('action').textContent = $('goal').value+' ↗';
     $('foot').textContent = offer.id==='prestige' ? '01   /   Découvrir notre univers' : 'Accueil   ·   À propos';
   }
+  // Render in CSS pixels. Keep the two scenes independent of the form.
+  const scene = $('scene'), ctx = scene.getContext?.('2d');
+  const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let raf=0, elapsed=0, last=0, paused=false, visible=true;
+  const pointer={x:0,y:0,dx:0,dy:0};
+  const tau=Math.PI*2, sin=Math.sin, cos=Math.cos;
+  function engravedSky(w,h,t) {
+    const x=w*.5, y=h*.53, radius=h*.46;
+    ctx.strokeStyle='#ffedbd';
+    ctx.lineWidth=.85;
+    for(let i=0;i<5;i++){
+      const r=radius+i*7;
+      ctx.globalAlpha=.6-i*.1;
+      ctx.beginPath();
+      ctx.arc(x,y,r,t*.12+i, t*.12+i+tau*Math.min(1,.08+t*.64));
+      ctx.stroke();
+    }
+    for (let side of [-1,1]) {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(side,1);
+      const drift=sin(t*.72+side)*.11;
+      for(let i=0;i<46;i++){
+        const k=i/45;
+        ctx.globalAlpha=.19+.42*(.5+.5*cos(k*8-t*1.6));
+        ctx.beginPath();
+        ctx.moveTo(0,h*(.18+k*.38));
+        ctx.bezierCurveTo(w*.22,h*(-.7+k*.85+drift),w*.32,h*(.6-k*.94),w*.54,h*(-.29+k*.84+drift));
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    for(let i=0;i<42;i++){
+      const p=i*2.399+t*.13, r=radius+10+(i*37)%(w*.42);
+      ctx.globalAlpha=.5+.4*cos(t*1.3+i);
+      ctx.fillStyle='#ffedbd';
+      ctx.beginPath();ctx.arc(x+cos(p)*r,y+sin(p)*r*.77,1+(i%3)*.4,0,tau);ctx.fill();
+    }
+  }
+  // Project a stack of twisted contours. Front and back edges catch different highlights.
+  function sculpture(w,h,t) {
+    const mobile=w<530, cx=w*(mobile ? .62 : .738), cy=h*(mobile ? .29 : .46);
+    const size=Math.min(w*(mobile ? .33 : .31),h*(mobile ? .24 : .42));
+    const a=pointer.x*.67+.38*sin(t*.4), b=.46+pointer.y*.57+.29*cos(t*.46);
+    const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
+    const hues={Terracotta:[255,162,86],Minéral:[105,191,255],Botanique:[135,237,173]};
+    const rgb=hues[$('theme').value]||hues.Terracotta;
+    const lobes={Gastronomie:5,Nature:7,Architecture:4,Abstrait:3}[previousArt]||3;
+    const progress=1-Math.pow(Math.max(0,1-t/2),4);
+    ctx.translate(cx+pointer.x*size*.14,cy+pointer.y*size*.1);
+    ctx.globalCompositeOperation='lighter';
+    const halo=ctx.createRadialGradient(0,0,0,0,0,size*1.45);
+    halo.addColorStop(0,'rgba('+rgb+',.02)');halo.addColorStop(.58,'rgba('+rgb+',.16)');halo.addColorStop(1,'rgba('+rgb+',0)');
+    ctx.fillStyle=halo;ctx.fillRect(-w,-h,2*w,2*h);
+    ctx.rotate(.17*t+(1-progress)*1.8);
+    const rings=mobile?52:78;
+    for(let i=0;i<rings;i++){
+      const k=i/(rings-1), v=(k-.5)*2, phase=v*1.72+t*.36;
+      const gleam=Math.pow(.5+.5*cos(phase*3-t*1.9),6);
+      const shine=.12+.83*gleam;
+      ctx.strokeStyle='rgb('+rgb.map(c=>Math.round(c+(255-c)*shine)).join(',')+')';
+      ctx.globalAlpha=(.16+.42*gleam)*progress;
+      ctx.lineWidth=(i%13===0?1.25:.68);
+      ctx.beginPath();
+      for(let j=0;j<=144;j++){
+        const u=tau*j/144, q=u*lobes+phase, wave=cos(q);
+        const r=(.74+.18*wave+.12*cos(2*u-phase)+.16*v)*(.3+.7*progress);
+        const x=cos(u)*r,y=sin(u)*r,z=.28*sin(q)+.45*v;
+        const X=x*ca+z*sa, Z=z*ca-x*sa, Y=y*cb-Z*sb;
+        const scale=size*3.6/(3.6-Z*cb-y*sb);
+        if (!j) ctx.moveTo(X*scale,Y*scale); else ctx.lineTo(X*scale,Y*scale);
+      }
+      ctx.stroke();
+    }
+    ctx.fillStyle='rgb('+rgb+')';
+    for(let i=0;i<260;i++){
+      const z=sin(i*13.7+t*.13),u=i*2.39996+t*(.04+z*.035);
+      const r=size*(.35+((i*71)%257)/125+(1-progress)*1.3);
+      const x=cos(u)*r+pointer.x*z*32,y=sin(u)*r+pointer.y*z*32;
+      ctx.globalAlpha=.14+.72*Math.pow(.5+.5*sin(i+t*1.8),4);
+      const d=(1.35+z)*.73;
+      ctx.fillRect(x,y,d,d);
+      if(i%23===0){ctx.fillRect(x-4,y,9,.7);ctx.fillRect(x,y-4,.7,9);}
+    }
+  }
+  function stopScene(){
+    if (raf) window.cancelAnimationFrame(raf);
+    raf=last=0;
+  }
+  function frame(now){
+    raf=0;
+    if (!ctx || !visible || document.hidden || $('editor').hidden || !labels[offer.id] || offer.id==='essential') return;
+    if (last && now-last<30) {raf=window.requestAnimationFrame(frame);return;}
+    if(last) elapsed+=Math.min(.08,(now-last)/1000);
+    last=now;
+    const w=scene.clientWidth,h=scene.clientHeight;
+    if(!w||!h) return;
+    const ratio=Math.min(2,window.devicePixelRatio||1,1700/w);
+    if(scene.width!==Math.round(w*ratio)||scene.height!==Math.round(h*ratio)){
+      scene.width=Math.round(w*ratio);scene.height=Math.round(h*ratio);
+    }
+    pointer.x+=(pointer.dx-pointer.x)*.1;pointer.y+=(pointer.dy-pointer.y)*.1;
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    (offer.id==='signature'?engravedSky:sculpture)(w,h,motion.matches?3:elapsed);
+    ctx.restore();
+    if(!motion.matches&&!paused)raf=window.requestAnimationFrame(frame);
+  }
+  function refresh(){
+    stopScene();
+    if(ctx&&offer)raf=window.requestAnimationFrame(frame);
+  }
   function replay() {
-    $('sample').classList.remove('play');
+    elapsed=0;paused=false;
+    const special=offer.id==='signature'||offer.id==='prestige';
+    $('pause').hidden=!special||!!motion?.matches;
+    $('expand').hidden=!special;
+    $('replay').hidden=!!motion?.matches;
+    $('pause').textContent='Pause';
+    $('sample').classList.remove('play','paused');
     void $('sample').offsetWidth;
     $('sample').classList.add('play');
+    refresh();
   }
-  $('replay').onclick = replay;
-  $('sample').onpointermove = event => {
-    if (offer.id !== 'prestige' || event.pointerType==='touch') return;
-    const r = $('sample').getBoundingClientRect();
-    $('sample').style.setProperty('--x',((event.clientX-r.left)/r.width-.5)*24+'px');
-    $('sample').style.setProperty('--y',((event.clientY-r.top)/r.height-.5)*24+'px');
+  $('replay').onclick=replay;
+  $('pause').onclick=()=>{
+    paused=!paused;
+    $('sample').classList.toggle('paused',paused);
+    $('pause').textContent=paused?'Reprendre':'Pause';
+    if(paused)stopScene();else refresh();
   };
-  $('sample').onpointerleave=()=>{$('sample').style.removeProperty('--x');$('sample').style.removeProperty('--y');};
+  function expand(on){
+    $('stage').classList.toggle('expanded',on);
+    $('expand').textContent=on?'Réduire ↙':'Agrandir ↗';
+    $('expand').setAttribute('aria-expanded',String(on));
+    $('stage').scrollTop=0;
+    $('tiers').inert=on;
+    $('editor').firstElementChild.inert=on;
+    document.querySelector('header').inert=on;
+    replay();
+    $('expand').focus();
+  }
+  $('expand').onclick=()=>expand(!$('stage').classList.contains('expanded'));
+  $('sample').onpointermove=event=>{
+    if (motion?.matches||paused||offer.id!=='prestige')return;
+    const r=$('sample').getBoundingClientRect();
+    pointer.dx=2*(event.clientX-r.left)/r.width-1;
+    pointer.dy=2*(event.clientY-r.top)/r.height-1;
+  };
+  $('sample').onpointerleave=()=>{pointer.dx=pointer.dy=0;};
+  if(ctx){
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('stage').classList.contains('expanded'))expand(false);});
+    document.addEventListener('visibilitychange',refresh);
+    window.addEventListener('pageshow',refresh);
+    motion.addEventListener('change',replay);
+    new ResizeObserver(refresh).observe(scene);
+    new IntersectionObserver(entries=>{
+      visible=entries[0].isIntersecting;
+      refresh();
+    }).observe($('sample'));
+  }
   function showForm(focus) {
+    stopScene();
     const elite = offer.id==='elite';
     $('editor').hidden = true;
     form.hidden = false;
@@ -217,7 +426,10 @@ svg{width:100%;display:block;max-height:100%}
     const price=document.createElement('span');
     price.textContent=item.priceLabel.fr;
     b.appendChild(price);
-    b.onclick=()=>choose(item);
+    b.onclick=()=>{
+      choose(item);
+      if (window.innerWidth<=850 && ['prestige','signature'].includes(item.id)) $('stage').scrollIntoView({block:'start'});
+    };
     $('tiers').appendChild(b);
   }
   $('editor').addEventListener('input',draw);
