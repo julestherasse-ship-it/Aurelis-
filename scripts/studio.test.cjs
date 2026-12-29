@@ -158,3 +158,30 @@ test('Illustration demandée et refus des fleurs dans le brief corrigé',async()
   await submit();
   assert.match(e.draft.value,/\/ Coiffure/);
 });
+test('Le métier adapte le bouton et le récapitulatif sans écraser un choix manuel',async()=>{
+  const {e,fields,submit}=open('signature');
+  e.activity.value='Photographe';
+  e.details.value='Des portraits en studio';
+  e.editor.oninput();
+  assert.match(e.action.textContent,/Demander un devis/);
+  assert.match(e.advice.textContent,/photos/);
+  e.goal.value='Prendre rendez-vous';
+  e.editor.oninput();
+  e.continue.onclick();
+  assert.match(e.review.textContent,/Photographie · Prendre rendez-vous/);
+  fields.consent.checked=true;
+  await submit();
+  assert.match(e.draft.value,/Objectif : Prendre rendez-vous/);
+});
+test('La liste suggère 40 activités et conserve un motif défini pour chacune',()=>{
+  const {e}=open('prestige');
+  const list=html.split('<datalist id="metiers">')[1].split('</datalist>')[0];
+  const items=Array.from(list.matchAll(/value="([^"]+)"/g),m=>m[1]);
+  assert.equal(new Set(items).size,40);
+  for(const name of items){
+    e.activity.value=name;
+    e.editor.oninput();
+    assert.doesNotMatch(e.motif.innerHTML,/undefined/);
+    assert.match(e.advice.textContent,/Question à proposer/);
+  }
+});

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Aurelis Studio · Votre projet</title>
+<title>Aurelis Studio · Votre maquette personnalisée</title>
+<meta name="description" content="Préparez votre site avec Aurelis. Comparez les styles, les animations et les objectifs avant de demander un devis.">
 <script src="/assets/offers-catalog.js"></script>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -127,7 +128,7 @@ body:has(.expanded){overflow:hidden}
  .play[data-tier=prestige][data-effect=terrain] #art{animation-name:horizon}
  .play[data-tier=prestige][data-effect=aurora] #art{animation-name:fan}
 }
-</style>
+.summary:not(:empty),details{padding:16px;border:1px solid #826e44;border-radius:12px;margin:14px 0;line-height:1.55;overflow-wrap:anywhere}summary{cursor:pointer}#advice{line-height:1.55}input,select,textarea{min-width:0}button:focus-visible,summary:focus-visible{outline:3px solid #d5b66e;outline-offset:3px}@media(max-width:850px){input,select,textarea{font-size:16px}#stage{min-width:0}.tools button{min-height:44px}.toolbar{flex-wrap:wrap}.row b,.copy,.word{overflow-wrap:anywhere}#quote button{max-width:100%}}</style>
 </head>
 <body>
 <header><a class="brand" href="/">Aurelis / Studio</a><a href="/offres/">Toutes les offres</a></header>
@@ -137,11 +138,12 @@ body:has(.expanded){overflow:hidden}
 <section id="editor" class="grid">
 <div>
 <label>Entreprise<input id="company" maxlength="70" placeholder="Maison Sola"></label>
-<label>Activité<input id="activity" maxlength="88" placeholder="Pâtisserie artisanale à Mons"></label>
+<label>Activité<input list="metiers" id="activity" maxlength="88" placeholder="Pâtisserie artisanale à Mons"></label>
+<datalist id="metiers"><option value="Boulangerie"></option><option value="Pâtisserie"></option><option value="Brasserie"></option><option value="Pizzeria"></option><option value="Friterie"></option><option value="Traiteur"></option><option value="Salon de thé"></option><option value="Coiffure"></option><option value="Agence de location immobilière"></option><option value="Promoteur immobilier"></option><option value="Informatique"></option><option value="SaaS comptable"></option><option value="Studio digital"></option><option value="Joaillerie"></option><option value="Haute couture"></option><option value="Ébénisterie"></option><option value="Plomberie"></option><option value="Électricité"></option><option value="Menuiserie"></option><option value="Maçonnerie"></option><option value="Peinture en bâtiment"></option><option value="Paysagiste"></option><option value="Photographe"></option><option value="Avocat"></option><option value="Comptable"></option><option value="Dentiste"></option><option value="Kinésithérapeute"></option><option value="Architecte"></option><option value="Garage automobile"></option><option value="Coach sportif"></option><option value="Entreprise de nettoyage"></option><option value="Librairie"></option><option value="Épicerie"></option><option value="Céramiste"></option><option value="Boutique de vélos"></option><option value="Restaurant"></option><option value="Fleuriste"></option><option value="Barbier"></option><option value="Immobilier"></option><option value="Logiciel"></option></datalist>
 <label>Spécialité<textarea id="details" maxlength="230" rows="2" placeholder="Tartes de saison et gâteaux sur commande"></textarea></label>
-<label>Illustration<select id="artChoice"><option>Selon l’activité</option><option>Gastronomie</option><option>Architecture</option><option>Nature</option><option>Coiffure</option><option>Numérique</option><option>Abstrait</option></select></label>
+<label>Illustration<select id="artChoice"><option>Selon l’activité</option><option>Gastronomie</option><option>Architecture</option><option>Nature</option><option>Coiffure</option><option>Numérique</option><option>Boutique</option><option>Joaillerie</option><option>Photographie</option><option>Abstrait</option></select></label>
 <label>Palette<select id="theme"><option>Terracotta</option><option>Minéral</option><option>Botanique</option></select></label>
-<label>Objectif<select id="goal"><option>Nous contacter</option><option>Réserver une table</option><option>Prendre rendez-vous</option><option>Demander un devis</option></select></label>
+<label>Action principale<select id="goal"><option value="">Selon l’activité</option><option>Commander à emporter</option><option>Demander un entretien</option><option>Demander une démo</option><option>Demander une visite</option><option>Découvrir la boutique</option><option>Réserver un atelier</option><option>Nous contacter</option><option>Réserver une table</option><option>Prendre rendez-vous</option><option>Demander un devis</option></select></label>
 </div>
 <div id="stage">
 <div id="variants" role="group" aria-label="Choisir une animation" hidden></div>
@@ -152,14 +154,15 @@ body:has(.expanded){overflow:hidden}
 <div class="copy"><h2 id="title"></h2><p id="description"></p><span id="action"></span></div>
 <footer id="foot"></footer>
 </article>
-<p class="note">Maquette indicative. Les textes et les illustrations se mettent à jour dans votre navigateur.</p>
+<p class="note" id="advice"></p><p class="note">Maquette indicative. Les textes et les illustrations se mettent à jour dans votre navigateur.</p>
 <button class="primary" id="continue" type="button">Préparer ma demande →</button>
 </div>
 </section>
 <form id="quote" hidden>
 <small id="selection"></small>
 <h2 id="quoteTitle" tabindex="-1">Votre demande</h2>
-<p id="intro"></p>
+<p id="intro"></p><div id="review" class="summary"></div>
+<details><summary>Comment se déroule mon projet ?</summary><ol><li>Nous examinons vos objectifs et préparons votre devis.</li><li>Après votre accord, nous recueillons vos contenus et préparons la maquette.</li><li>Vous vérifiez le résultat et demandez les ajustements prévus dans votre formule.</li><li>Après validation et règlement du solde, vous recevez les fichiers convenus.</li></ol></details>
 <div class="fields">
 <label>Nom et prénom<input name="contactName" autocomplete="name" required pattern=".*\S.*" maxlength="100"></label>
 <label>E-mail de réponse<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
@@ -197,20 +200,234 @@ body:has(.expanded){overflow:hidden}
     Architecture: '<circle cx="70" cy="-90" r="95" fill="var(--light)"/><path fill="var(--paper)" d="M-200 180V-45L10 -155V180Z"/><path fill="var(--ink)" d="M10 -155L125 -90V180H10Z"/><path fill="var(--tone)" d="M-155 180V-19L-29 -80V180Z"/><path fill="var(--light)" d="M-90 180V51L99 -22V180Z"/><path fill="var(--paper)" d="M99 -22L219 18V180H99Z"/><path fill="var(--ink)" d="M-200 180L-90 51V180Z"/>',
     Coiffure: '<circle r="192" fill="var(--light)"/><g fill="none" stroke="var(--ink)" stroke-width="16"><circle cx="-73" cy="99" r="37"/><circle cx="73" cy="99" r="37"/></g><path fill="var(--ink)" d="M-58 73L93 -150Q107 -116 84 -78L-38 87ZM58 73L-93 -150Q-107 -116 -84 -78L38 87Z"/><circle cy="3" r="10" fill="var(--paper)"/>',
     Numérique: '<rect x="-198" y="-140" width="396" height="280" rx="26" fill="var(--paper)"/><path d="M-198 -77H198M-80 -25L-130 26L-80 77M80 -25L130 26L80 77M19 -42L-19 94" fill="none" stroke="var(--ink)" stroke-width="14"/><circle cx="-152" cy="-108" r="11" fill="var(--tone)"/><circle cx="-117" cy="-108" r="11" fill="var(--ink)"/>',
+    Photographie:'<rect x="-192" y="-120" rx="26" width="384" height="254" fill="var(--ink)"/><path d="M-95 -100L-65 -160H65L95 -100" fill="var(--ink)"/><circle r="102" fill="var(--paper)"/><circle r="82" fill="var(--tone)"/><circle r="51" fill="var(--ink)"/><circle cx="-24" cy="-25" r="13" fill="var(--paper)"/>',
+    Boutique:'<path d="M-140 -80H140L164 175H-164Z" fill="var(--ink)"/><path d="M-82 -48V-90A82 82 0 0 1 82 -90V-48" stroke="var(--light)" stroke-width="14" fill="none"/><path d="M-60 50H60" stroke="var(--light)" stroke-width="6"/>',
+    Joaillerie:'<circle r="186" fill="var(--ink)"/><path d="M-155 -40L-85 -110H85L155 -40L0 132ZM-155 -40H155M-85 -110L0 132L85 -110M-60 -40L0 -110L60 -40" fill="none" stroke="var(--light)" stroke-width="6"/>',
     Nature: '<circle r="166" fill="var(--light)"/>'+Array.from({length:11},(_,i)=>'<path d="M0 0Q-86 -67 0 -190Q74 -84 0 0" fill="'+(i%2?'var(--paper)':'var(--ink)')+'" transform="rotate('+i*360/11+')"/>').join('')+'<circle r="47" fill="var(--tone)"/><circle r="30" fill="var(--light)"/>',
     Abstrait: Array.from({length:32},(_,i)=>'<ellipse rx="186" ry="76" stroke="var(--light)" stroke-width="1.6" fill="none" transform="rotate('+i*5.625+')"/>').join('')
   };
   const labels = {essential:'Entrée en douceur',signature:'Signature · Gravure en mouvement',prestige:'Prestige · Sculpture interactive'};
   let offer, busy = false, previousArt, attempt;
   const imported = {};
+  const métiers = {
+  "Boulangerie": [
+    "Gastronomie",
+    "Commander à emporter",
+    "Quels pains souhaitez-vous réserver ?"
+  ],
+  "Pâtisserie": [
+    "Gastronomie",
+    "Demander un devis",
+    "Pour quelle date et combien de parts ?"
+  ],
+  "Brasserie": [
+    "Gastronomie",
+    "Réserver une table",
+    "À quelle heure souhaitez-vous déjeuner ?"
+  ],
+  "Pizzeria": [
+    "Gastronomie",
+    "Commander à emporter",
+    "Quelles pizzas voulez-vous retirer ?"
+  ],
+  "Friterie": [
+    "Gastronomie",
+    "Commander à emporter",
+    "À quelle heure souhaitez-vous retirer votre commande ?"
+  ],
+  "Traiteur": [
+    "Gastronomie",
+    "Demander un devis",
+    "Combien de convives attendez-vous ?"
+  ],
+  "Salon de thé": [
+    "Gastronomie",
+    "Réserver une table",
+    "Quel créneau vous conviendrait ?"
+  ],
+  "Coiffure": [
+    "Coiffure",
+    "Prendre rendez-vous",
+    "Quelle prestation souhaitez-vous ?"
+  ],
+  "Agence de location immobilière": [
+    "Architecture",
+    "Demander une visite",
+    "Dans quel quartier cherchez-vous ?"
+  ],
+  "Promoteur immobilier": [
+    "Architecture",
+    "Demander une visite",
+    "Quel programme vous intéresse ?"
+  ],
+  "Informatique": [
+    "Numérique",
+    "Demander une démo",
+    "Quel environnement utilisez-vous ?"
+  ],
+  "SaaS comptable": [
+    "Numérique",
+    "Demander une démo",
+    "Quels flux voulez-vous simplifier ?"
+  ],
+  "Studio digital": [
+    "Numérique",
+    "Demander une démo",
+    "Quel parcours voulez-vous tester ?"
+  ],
+  "Joaillerie": [
+    "Joaillerie",
+    "Demander un entretien",
+    "Pour quelle occasion cherchez-vous un bijou ?"
+  ],
+  "Haute couture": [
+    "Joaillerie",
+    "Demander un entretien",
+    "Pour quelle date préparez-vous votre tenue ?"
+  ],
+  "Ébénisterie": [
+    "Architecture",
+    "Demander un devis",
+    "Quelles dimensions faut-il prévoir ?"
+  ],
+  "Plomberie": [
+    "Architecture",
+    "Demander un devis",
+    "Quelle installation est concernée ?"
+  ],
+  "Électricité": [
+    "Architecture",
+    "Demander un devis",
+    "Quelles pièces faut-il équiper ?"
+  ],
+  "Menuiserie": [
+    "Architecture",
+    "Demander un devis",
+    "Quelles ouvertures souhaitez-vous remplacer ?"
+  ],
+  "Maçonnerie": [
+    "Architecture",
+    "Demander un devis",
+    "Quelle surface concerne le chantier ?"
+  ],
+  "Peinture en bâtiment": [
+    "Architecture",
+    "Demander un devis",
+    "Quels supports faut-il peindre ?"
+  ],
+  "Paysagiste": [
+    "Nature",
+    "Demander un devis",
+    "Quelle est la superficie du jardin ?"
+  ],
+  "Photographe": [
+    "Photographie",
+    "Demander un devis",
+    "À quelle occasion souhaitez-vous des photos ?"
+  ],
+  "Avocat": [
+    "Abstrait",
+    "Prendre rendez-vous",
+    "Quel créneau vous convient pour un premier échange ?"
+  ],
+  "Comptable": [
+    "Abstrait",
+    "Prendre rendez-vous",
+    "Quelle est la taille de votre structure ?"
+  ],
+  "Dentiste": [
+    "Abstrait",
+    "Prendre rendez-vous",
+    "Quel horaire vous conviendrait ?"
+  ],
+  "Kinésithérapeute": [
+    "Abstrait",
+    "Prendre rendez-vous",
+    "Quelles sont vos disponibilités ?"
+  ],
+  "Architecte": [
+    "Architecture",
+    "Demander un devis",
+    "Où se trouve votre projet ?"
+  ],
+  "Garage automobile": [
+    "Abstrait",
+    "Prendre rendez-vous",
+    "Quel modèle de véhicule possédez-vous ?"
+  ],
+  "Coach sportif": [
+    "Abstrait",
+    "Prendre rendez-vous",
+    "Quel objectif sportif visez-vous ?"
+  ],
+  "Entreprise de nettoyage": [
+    "Abstrait",
+    "Demander un devis",
+    "Quelle fréquence de passage recherchez-vous ?"
+  ],
+  "Librairie": [
+    "Boutique",
+    "Découvrir la boutique",
+    "Quel ouvrage recherchez-vous ?"
+  ],
+  "Épicerie": [
+    "Boutique",
+    "Découvrir la boutique",
+    "Quel panier vous intéresse ?"
+  ],
+  "Céramiste": [
+    "Boutique",
+    "Réserver un atelier",
+    "Combien de personnes participeront à l’atelier ?"
+  ],
+  "Boutique de vélos": [
+    "Boutique",
+    "Découvrir la boutique",
+    "Quel type de trajet faites-vous ?"
+  ],
+  "Restaurant": [
+    "Gastronomie",
+    "Réserver une table",
+    "Pour combien de personnes souhaitez-vous réserver ?"
+  ],
+  "Fleuriste": [
+    "Nature",
+    "Demander un devis",
+    "Pour quelle occasion souhaitez-vous une composition ?"
+  ],
+  "Barbier": [
+    "Coiffure",
+    "Prendre rendez-vous",
+    "Quelle coupe ou finition souhaitez-vous ?"
+  ],
+  "Immobilier": [
+    "Architecture",
+    "Demander une visite",
+    "Quel bien souhaitez-vous visiter ?"
+  ],
+  "Logiciel": [
+    "Numérique",
+    "Demander une démo",
+    "Quelle fonctionnalité voulez-vous essayer ?"
+  ]
+};
+  const clean = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+  const byName=new Map(Object.entries(métiers).map(([name,value])=>[clean(name),value]));
+  function profile(activity){
+    const value=clean(activity);
+    return byName.get(value) || (/logiciel|saas/.test(value) ? métiers.Logiciel : /restaurant|bistro|gastronom/.test(value) ? métiers.Restaurant : /fleuriste|art floral/.test(value) ? métiers.Fleuriste : /barbier|coiff/.test(value) ? métiers.Barbier : /immobili/.test(value) ? métiers.Immobilier : null);
+  }
+  function goalFor(activity){return $('goal').value || profile(activity)?.[1] || 'Nous contacter'}
   function industry(activity=$('activity').value, needs=$('details').value) {
     if ($('artChoice').selectedIndex) return $('artChoice').value;
     const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
     const a=normalize(activity);
+    const match=profile(activity);
+    if(match && match[0]!=='Nature')return match[0];
     if (!a || /patiss|restau|boulange|cafe\b|burger|cuisin|traiteur|bistro|gastronom|brasserie|pizzeria|friterie|snack|salon de the/.test(a)) return 'Gastronomie';
     if (/barbi|barber|coiff/.test(a)) return 'Coiffure';
     if (/logiciel|saas|numerique|informatique|developpement web/.test(a)) return 'Numérique';
-    if (/fleur|florist|floral|jardin|paysag/.test(a)) {
+    if (match?.[0]==="Nature" || /fleur|florist|floral|jardin|paysag/.test(a)) {
       return /\b(sans|pas de|aucun[e]?|eviter)\s+(?:(?:les?|des?|motifs?|illustrations?)\s+){0,2}(?:fleur|flor|plante|veget)/.test(normalize(needs)) ? 'Abstrait' : 'Nature';
     }
     if (/archi|immob|batim|travaux|hotel/.test(a)) return 'Architecture';
@@ -242,7 +459,9 @@ body:has(.expanded){overflow:hidden}
     }
     if (paused||motion?.matches)refresh();
     $('description').textContent = $('details').value.trim() || ($('activity').value.trim() ? '' : 'Tartes de saison et gâteaux sur commande.');
-    $('action').textContent = $('goal').value+' ↗';
+    const activity=$('activity').value;
+    $('advice').textContent=profile(activity) ? 'Question à proposer à vos visiteurs — '+profile(activity)[2] : 'Décrivez votre spécialité et choisissez l’action à proposer à vos visiteurs.';
+    $('action').textContent = goalFor(activity)+' ↗';
     $('foot').textContent = offer.id==='prestige' ? '01   /   Découvrir notre univers' : 'Accueil   ·   À propos';
   }
   // Render in CSS pixels. Keep the two scenes independent of the form.
@@ -532,7 +751,15 @@ body:has(.expanded){overflow:hidden}
       refresh();
     }).observe($('sample'));
   }
+  function review(){
+    const a=field('activity').value;
+    $('review').textContent=offer.id==='elite'?'Étude personnalisée sur devis':[
+      offer.name,industry(a,field('needs').value),goalFor(a),selectedStyle()?.[1]
+    ].filter(Boolean).join(' · ');
+    field('needs').placeholder=profile(a) ? 'Exemple de question pour vos visiteurs — '+profile(a)[2] : 'Pages, services, fonctionnalités et préférences…';
+  }
   function showForm(focus) {
+    review();
     stopScene();
     const elite = offer.id==='elite';
     $('editor').hidden = true;
@@ -604,7 +831,7 @@ body:has(.expanded){overflow:hidden}
       val('website') && 'Site existant : '+val('website'),
       val('references') && 'Références : '+val('references')
     ];
-    if (offer.id!=='elite') lines.push('Direction visuelle : '+$('theme').value+' / '+industry(val('activity'),val('needs')),'Objectif : '+$('goal').value);
+    if (offer.id!=='elite') lines.push('Direction visuelle : '+$('theme').value+' / '+industry(val('activity'),val('needs')),'Objectif : '+goalFor(val('activity')));
     if (selectedStyle()) lines.push('Animation choisie : '+selectedStyle()[1]);
     return {offer:offer.name,priceLabel:offer.priceLabel.fr,contactName:val('contactName'),company:val('company'),
       email:val('email'),phone:val('phone'),country:val('country'),projectType:val('projectType'),
@@ -628,7 +855,7 @@ body:has(.expanded){overflow:hidden}
     try { await navigator.clipboard.writeText($('draft').value); $('status').textContent='Texte copié. Envoyez-le à '+email+'.'; }
     catch { $('status').textContent='Copiez le texte sélectionné et envoyez-le à '+email+'.'; }
   };
-  form.addEventListener('input',()=>{ $('copy').hidden=true; $('status').textContent=''; });
+  form.addEventListener('input',()=>{review(); $('copy').hidden=true; $('status').textContent=''; });
   form.onsubmit=async event=>{
     event.preventDefault();
     if (busy || !form.reportValidity()) return;
@@ -650,6 +877,7 @@ body:has(.expanded){overflow:hidden}
       if (!response.ok || !result.ok || result.accepted!==true || !result.id || /^00000000-0000-/.test(result.id)) throw Error();
       attempt=null;
       form.reset();
+      $('review').textContent='';
       $('status').textContent=result.duplicate?'Cette demande est déjà enregistrée.':'Demande enregistrée. Nous vous répondrons par e-mail.';
     } catch { $('status').textContent='Envoi non confirmé. Réessayez ou écrivez à '+email+'.'; }
     finally {busy=false;controls.forEach(el=>el.disabled=false);}
