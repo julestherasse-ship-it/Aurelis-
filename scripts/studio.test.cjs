@@ -118,3 +118,43 @@ test('choix distincts par formule, sans report sur Elite',async()=>{
   await submit();
   assert.doesNotMatch(e.draft.value,/Animation choisie/);
 });
+
+for(const [activity,expected] of [
+  ['Bistro de quartier','Gastronomie'],['Salon de thé','Gastronomie'],['Friterie','Gastronomie'],
+  ['Salon de coiffure','Coiffure'],['Barbier','Coiffure'],['Art floral','Nature'],
+  ['Maison immobilière','Architecture'],['Logiciel métier','Numérique'],['Salon de yoga','Abstrait']
+]) test('Direction Studio '+activity,async()=>{
+  const {e,fields,submit}=open('signature');
+  e.activity.value=activity;
+  e.details.value='Présentation du projet';
+  e.editor.oninput();
+  const automatic=e.motif.innerHTML;
+  assert.ok(!automatic.includes('undefined'));
+  e.artChoice.selectedIndex=1;
+  e.artChoice.value=expected;
+  e.editor.oninput();
+  assert.equal(e.motif.innerHTML,automatic);
+  e.artChoice.selectedIndex=0;
+  e.continue.onclick();
+  fields.consent.checked=true;
+  await submit();
+  assert.ok(e.draft.value.includes(' / '+expected));
+});
+test('Illustration demandée et refus des fleurs dans le brief corrigé',async()=>{
+  const {e,fields,submit}=open('essential');
+  e.activity.value='Restaurant';
+  e.artChoice.selectedIndex=3;
+  e.artChoice.value='Nature';
+  e.continue.onclick();
+  fields.consent.checked=true;
+  await submit();
+  assert.match(e.draft.value,/\/ Nature/);
+  e.artChoice.selectedIndex=0;
+  fields.activity.value='Fleuriste';
+  fields.needs.value='Sans motifs floraux';
+  await submit();
+  assert.match(e.draft.value,/\/ Abstrait/);
+  fields.activity.value='Barbier';
+  await submit();
+  assert.match(e.draft.value,/\/ Coiffure/);
+});

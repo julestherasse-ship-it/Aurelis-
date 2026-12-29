@@ -139,7 +139,7 @@ body:has(.expanded){overflow:hidden}
 <label>Entreprise<input id="company" maxlength="70" placeholder="Maison Sola"></label>
 <label>Activité<input id="activity" maxlength="88" placeholder="Pâtisserie artisanale à Mons"></label>
 <label>Spécialité<textarea id="details" maxlength="230" rows="2" placeholder="Tartes de saison et gâteaux sur commande"></textarea></label>
-<label>Illustration<select id="artChoice"><option>Selon l’activité</option><option>Gastronomie</option><option>Architecture</option><option>Nature</option><option>Abstrait</option></select></label>
+<label>Illustration<select id="artChoice"><option>Selon l’activité</option><option>Gastronomie</option><option>Architecture</option><option>Nature</option><option>Coiffure</option><option>Numérique</option><option>Abstrait</option></select></label>
 <label>Palette<select id="theme"><option>Terracotta</option><option>Minéral</option><option>Botanique</option></select></label>
 <label>Objectif<select id="goal"><option>Nous contacter</option><option>Réserver une table</option><option>Prendre rendez-vous</option><option>Demander un devis</option></select></label>
 </div>
@@ -195,18 +195,25 @@ body:has(.expanded){overflow:hidden}
       Array.from({length:16},(_,i)=>'<ellipse cx="0" cy="-72" rx="19" ry="38" fill="'+(i%2?'#b21f32':'#ed6141')+'" stroke="#8e3023" transform="rotate('+i*22.5+')"/>').join('')+
       '<circle r="37" fill="#ffefcc"/><path d="M0 0Q-40 -5 -44 -53Q3 -41 0 0M0 0Q6 -50 53 -41Q45 0 0 0" fill="#52734a"/>',
     Architecture: '<circle cx="70" cy="-90" r="95" fill="var(--light)"/><path fill="var(--paper)" d="M-200 180V-45L10 -155V180Z"/><path fill="var(--ink)" d="M10 -155L125 -90V180H10Z"/><path fill="var(--tone)" d="M-155 180V-19L-29 -80V180Z"/><path fill="var(--light)" d="M-90 180V51L99 -22V180Z"/><path fill="var(--paper)" d="M99 -22L219 18V180H99Z"/><path fill="var(--ink)" d="M-200 180L-90 51V180Z"/>',
+    Coiffure: '<circle r="192" fill="var(--light)"/><g fill="none" stroke="var(--ink)" stroke-width="16"><circle cx="-73" cy="99" r="37"/><circle cx="73" cy="99" r="37"/></g><path fill="var(--ink)" d="M-58 73L93 -150Q107 -116 84 -78L-38 87ZM58 73L-93 -150Q-107 -116 -84 -78L38 87Z"/><circle cy="3" r="10" fill="var(--paper)"/>',
+    Numérique: '<rect x="-198" y="-140" width="396" height="280" rx="26" fill="var(--paper)"/><path d="M-198 -77H198M-80 -25L-130 26L-80 77M80 -25L130 26L80 77M19 -42L-19 94" fill="none" stroke="var(--ink)" stroke-width="14"/><circle cx="-152" cy="-108" r="11" fill="var(--tone)"/><circle cx="-117" cy="-108" r="11" fill="var(--ink)"/>',
     Nature: '<circle r="166" fill="var(--light)"/>'+Array.from({length:11},(_,i)=>'<path d="M0 0Q-86 -67 0 -190Q74 -84 0 0" fill="'+(i%2?'var(--paper)':'var(--ink)')+'" transform="rotate('+i*360/11+')"/>').join('')+'<circle r="47" fill="var(--tone)"/><circle r="30" fill="var(--light)"/>',
     Abstrait: Array.from({length:32},(_,i)=>'<ellipse rx="186" ry="76" stroke="var(--light)" stroke-width="1.6" fill="none" transform="rotate('+i*5.625+')"/>').join('')
   };
   const labels = {essential:'Entrée en douceur',signature:'Signature · Gravure en mouvement',prestige:'Prestige · Sculpture interactive'};
   let offer, busy = false, previousArt, attempt;
   const imported = {};
-  function industry() {
+  function industry(activity=$('activity').value, needs=$('details').value) {
     if ($('artChoice').selectedIndex) return $('artChoice').value;
-    const a = $('activity').value.toLowerCase();
-    if (!a || /pâtiss|patis|restau|boulange|café|burger|cuisin|traiteur/.test(a)) return 'Gastronomie';
-    if (/archi|immob|maison|bâtim|travaux|hôtel|hotel/.test(a)) return 'Architecture';
-    if (/fleur|jardin|paysag|beaut|salon|coiff|bien-être|yoga/.test(a)) return 'Nature';
+    const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+    const a=normalize(activity);
+    if (!a || /patiss|restau|boulange|cafe\b|burger|cuisin|traiteur|bistro|gastronom|brasserie|pizzeria|friterie|snack|salon de the/.test(a)) return 'Gastronomie';
+    if (/barbi|barber|coiff/.test(a)) return 'Coiffure';
+    if (/logiciel|saas|numerique|informatique|developpement web/.test(a)) return 'Numérique';
+    if (/fleur|florist|floral|jardin|paysag/.test(a)) {
+      return /\b(sans|pas de|aucun[e]?|eviter)\s+(?:(?:les?|des?|motifs?|illustrations?)\s+){0,2}(?:fleur|flor|plante|veget)/.test(normalize(needs)) ? 'Abstrait' : 'Nature';
+    }
+    if (/archi|immob|batim|travaux|hotel/.test(a)) return 'Architecture';
     return 'Abstrait';
   }
   function draw() {
@@ -597,7 +604,7 @@ body:has(.expanded){overflow:hidden}
       val('website') && 'Site existant : '+val('website'),
       val('references') && 'Références : '+val('references')
     ];
-    if (offer.id!=='elite') lines.push('Direction visuelle : '+$('theme').value+' / '+industry(),'Objectif : '+$('goal').value);
+    if (offer.id!=='elite') lines.push('Direction visuelle : '+$('theme').value+' / '+industry(val('activity'),val('needs')),'Objectif : '+$('goal').value);
     if (selectedStyle()) lines.push('Animation choisie : '+selectedStyle()[1]);
     return {offer:offer.name,priceLabel:offer.priceLabel.fr,contactName:val('contactName'),company:val('company'),
       email:val('email'),phone:val('phone'),country:val('country'),projectType:val('projectType'),
@@ -652,3 +659,4 @@ body:has(.expanded){overflow:hidden}
 })();
 </script>
 </body></html>
+
