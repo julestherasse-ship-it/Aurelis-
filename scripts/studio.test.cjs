@@ -24,6 +24,7 @@ function open(slug, hostname='test.vercel.app', replies=[]) {
   const ctx=vm.createContext({document:{getElementById:id=>e[id],createElement:element},window:{},location,URLSearchParams,crypto:require('node:crypto').webcrypto,AbortSignal,
     fetch:async(url,settings)=>{requests.push([url,JSON.parse(settings.body)]);return {ok:true,json:async()=>replies.shift()}}});
   vm.runInContext(catalog,ctx);
+  vm.runInContext(read("assets/studio-directions.js"),ctx);
   vm.runInContext(code,ctx);
   fields.consent.checked=true;
   return {e,fields,requests,location,submit:()=>e.quote.onsubmit({preventDefault(){}})};
@@ -236,4 +237,70 @@ test('Les photos de démonstration sont présentes localement',()=>{
     const file=read('assets/studio/'+name+'.webp');
     assert.match(file.slice(0,4),/RIFF/);
   }
+});
+
+test('Le catalogue contient 20 secteurs distincts et 60 directions fonctionnelles',()=>{
+  const {e}=open('signature');
+  const ctx=vm.createContext({window:{}});
+  vm.runInContext(read('assets/studio-directions.js'),ctx);
+  const catalog=ctx.window.AurelisStudioDirections;
+  assert.equal(catalog.sectors.length,20);
+  assert.equal(new Set(catalog.sectors.map(x=>x.photo)).size,20);
+  const refs=new Set();
+  for(const sector of catalog.sectors){
+    const choices=new Set();
+    assert.match(read('assets/studio/'+sector.photo+'.webp').slice(0,4),/RIFF/);
+    e.sectorOverride.value=sector.id;
+    e.editor.oninput();
+    assert.equal(e.sample.dataset.sector,sector.id);
+    assert.equal(e.directionChoices.children.length,3);
+    for(const [index,[name,layout,theme]] of sector.styles.entries()){
+      refs.add(sector.id+'|'+name);choices.add(layout+'|'+theme);
+      e.directionChoices.children[index].onclick();
+      assert.equal(e.sample.dataset.layout,layout);
+      assert.equal(e.sample.dataset.style,theme);
+      assert.equal(e.sample.dataset.photo,'true');
+      assert.match(e.motif.innerHTML,new RegExp(sector.photo+'\\.webp'));
+      assert.equal(e.directionChoices.children[index]['aria-pressed'],'true');
+    }
+    assert.equal(choices.size,3);
+  }
+  assert.equal(refs.size,60);
+});
+for(const [activity,sector] of [
+  ['Garage automobile à Mons','garage'],['Brasserie gastronomique','restaurant'],['Friterie artisanale','fastfood'],
+  ['Pâtisserie artisanale','bakery'],['Hôtel de charme','hotel'],['Agence immobilière','property'],
+  ['Fleuriste','florist'],['Salon de coiffure','barber'],['Institut de beauté','beauty'],['Joaillier créateur','jewelry'],
+  ['Boutique de vêtements','retail'],['Salle de fitness','fitness'],['Dentiste','health'],['Cabinet comptable','professional'],
+  ['Plombier chauffagiste','craft'],['Rénovation en bâtiment','construction'],['Entreprise de livraison','transport'],
+  ['SaaS comptable','technology'],['Studio photographe','photography'],['Organisation événementielle','events']
+]){
+  test('Détection secteur '+activity,()=>{
+    const {e}=open('prestige');
+    e.activity.value=activity;
+    e.editor.oninput();
+    assert.equal(e.sample.dataset.sector,sector);
+    assert.equal(e.directionChoices.children.length,3);
+    assert.equal(e.sample.dataset.photo,'true');
+  });
+}
+test('Onglets mobiles et sélection d’une direction conservée dans le brief',async()=>{
+  const {e,fields,submit}=open('essential');
+  assert.match(html,/position:sticky;top:0;z-index:10/);
+  assert.equal(e.tabActivity['aria-pressed'],undefined);
+  e.nextStyle.onclick();
+  assert.equal(e.panelStyle.dataset.active,'true');
+  assert.equal(e.panelActivity.dataset.active,'false');
+  e.activity.value='Garage automobile à Mons';e.editor.oninput();
+  e.directionChoices.children[1].onclick();
+  e.nextMotion.onclick();
+  assert.equal(e.panelMotion.dataset.active,'true');
+  assert.equal(e.panelStyle.dataset.active,'false');
+  assert.equal(e.expand.hidden,false);
+  e.continue.onclick();
+  fields.consent.checked=true;
+  await submit();
+  assert.match(e.draft.value,/Maquette de référence : Showroom premium/);
+  assert.match(e.draft.value,/Secteur : Garage & automobile/);
+  assert.match(e.draft.value,/Composition : Immersif/);
 });

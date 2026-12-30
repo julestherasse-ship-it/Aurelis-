@@ -7,6 +7,7 @@
 <title>Aurelis Studio · Votre maquette personnalisée</title>
 <meta name="description" content="Préparez votre site avec Aurelis. Comparez les styles, les animations et les objectifs avant de demander un devis.">
 <script src="/assets/offers-catalog.js"></script>
+<script src="/assets/studio-directions.js"></script>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--gold:#e7ca91;--line:#393831}
@@ -188,6 +189,96 @@ body:has(.expanded){overflow:hidden}
   #sectionPreview span{font-size:12px;text-align:left;padding:7px 10px}
 }
 @media(min-width:851px){#stage{min-width:0;align-self:start}}
+
+/* Mobile-first editing: sticky hero excerpt, progressive disclosure and live previews.
+   The full screen keeps the complete, animated sample for every formula. */
+#controls{min-width:0}
+#mobileTabs,.mobile-next,.mobile-motion-tools{display:none}
+.control-panel{min-width:0;margin-bottom:24px}
+.control-panel h2{font:600 19px/1.3 system-ui;letter-spacing:-.03em;margin:8px 0 10px}
+.direction-header{margin-bottom:10px}
+#sectorSummary{margin:0;color:#d4cbba}
+#directionChoices{display:grid;gap:8px;margin-bottom:15px}
+#directionChoices button{text-align:left;padding:13px 15px;min-height:56px;display:grid;gap:3px}
+#directionChoices strong{font-size:14px;font-weight:650}
+#directionChoices span{font-size:12px;color:#c7c1b6;line-height:1.35}
+#directionChoices button[aria-pressed=true] span{color:#e7ca91}
+#moreDesign{border-color:var(--line);margin:14px 0;padding:14px}
+#moreDesign[open] summary{margin-bottom:18px}
+#continue{width:100%;margin-bottom:12px}
+.preview-caption{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#e3ddcf}
+.preview-caption #motion{color:#b4ad9e;font-size:12px}
+.live-indicator{width:8px;height:8px;background:#d6bd82;border-radius:50%;box-shadow:0 0 0 3px #d6bd8224;flex:none}
+.studio-disclaimer{margin-bottom:12px}
+#stage.expanded{z-index:100}
+#stage.expanded #sample{margin:0 auto 20px}
+@media(min-width:851px){
+ #stage:not(.expanded){position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}
+ #stage:not(.expanded) .toolbar{position:sticky;top:0;z-index:5;background:#0c0c0b;padding:4px 0 8px}
+}
+@media(max-width:850px){
+ main{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ h1{font-size:clamp(27px,7vw,39px);margin:8px 0 16px}
+ #tiers{margin:12px 0 14px;gap:7px}
+ #editor{display:flex;flex-direction:column;gap:0}
+ #stage:not(.expanded){order:-1;position:sticky;top:0;z-index:10;margin:0 -1% 10px;padding:8px 1% 10px;background:#0c0c0b;box-shadow:0 14px 18px -14px #000b;border-bottom:1px solid var(--line)}
+ #stage:not(.expanded) .toolbar{margin:0 0 8px;flex-wrap:nowrap;gap:7px}
+ #stage:not(.expanded) .toolbar .tools{flex-wrap:nowrap}
+ #stage:not(.expanded) #motion,#stage:not(.expanded) #replay,#stage:not(.expanded) #pause,#stage:not(.expanded) #direction,#stage:not(.expanded) #advice{display:none!important}
+ #stage:not(.expanded) .preview-caption{font-size:12px;gap:6px;min-width:0}
+ #stage:not(.expanded) #expand{font-size:12px;padding:7px 10px;min-height:38px;white-space:nowrap}
+ #stage:not(.expanded) #sample{height:clamp(180px,30svh,256px);min-height:0;max-height:none;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:auto minmax(0,1fr);column-gap:5%;row-gap:7px;padding:12px;text-align:left;align-items:stretch;justify-content:initial;border-radius:10px}
+ #stage:not(.expanded) #sample .row{grid-column:1/-1;grid-row:1;align-self:start;padding:0;line-height:1.15;z-index:3}
+ #stage:not(.expanded) #sample .row b{font:700 11px/1.25 system-ui;letter-spacing:.07em;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #stage:not(.expanded) #previewNav{font-size:10px;max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #stage:not(.expanded) #sample #art{position:relative;grid-column:2;grid-row:2;inset:auto;width:100%;height:100%;max-height:100%;align-self:stretch;border-radius:6px;order:0;overflow:hidden;margin:0}
+ #stage:not(.expanded) #sample #art:after{display:none}
+ #stage:not(.expanded) #sample #art svg{width:95%;height:95%;max-height:95%;margin:0;display:block}
+ #stage:not(.expanded) #sample #art canvas{opacity:.42}
+ #stage:not(.expanded) #sample .sector-photo{object-position:center}
+ #stage:not(.expanded) #sample .copy{grid-column:1;grid-row:2;max-width:100%;min-width:0;margin:0;align-self:center;order:0;text-shadow:none}
+ #stage:not(.expanded) #sample .copy .sector-label{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 5px}
+ #stage:not(.expanded) #sample .copy h2{font-size:clamp(19px,5.7vw,30px);line-height:1.02;letter-spacing:-.045em;margin:3px 0 7px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-transform:none;text-wrap:initial}
+ #stage:not(.expanded) #sample .word{font:inherit;color:inherit;text-transform:none}
+ #stage:not(.expanded) #sample .copy p:not(.sector-label){font-size:clamp(10px,2.7vw,13px);line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:100%;margin:0 0 4px}
+ #stage:not(.expanded) #sample #action{padding:6px 9px;margin:6px 0 0;font-size:10px;line-height:1.2;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+ #stage:not(.expanded) #sample footer,#stage:not(.expanded) #sectionPreview{display:none}
+ /* Immersive directions retain a photo background; editorial and catalogue stack
+    image and message for a visibly different, compact design. */
+ #stage:not(.expanded) #sample[data-layout=immersive]{grid-template-columns:1fr}
+ #stage:not(.expanded) #sample[data-layout=immersive] #art{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+ #stage:not(.expanded) #sample[data-layout=immersive] #art:after{display:block;position:absolute;inset:0;background:linear-gradient(90deg,#090a0be8,#090a0b22),linear-gradient(0deg,#090a0b88,transparent);transform:none}
+ #stage:not(.expanded) #sample[data-layout=immersive] .copy{max-width:73%;text-shadow:0 1px 5px #0008}
+ #stage:not(.expanded) #sample[data-layout=immersive] .row{color:#fffaf0;text-shadow:0 1px 4px #000}
+ #stage:not(.expanded) #sample[data-layout=editorial],#stage:not(.expanded) #sample[data-layout=catalogue]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+ #stage:not(.expanded) #sample[data-layout=editorial] #art,#stage:not(.expanded) #sample[data-layout=catalogue] #art{grid-column:1}
+ #stage:not(.expanded) #sample[data-layout=editorial] .copy,#stage:not(.expanded) #sample[data-layout=catalogue] .copy{grid-column:2}
+ #stage:not(.expanded) #sample[data-layout=catalogue] #art{border:3px solid var(--light)}
+ #stage:not(.expanded) #sample[data-layout=minimal] #art{height:74%;align-self:center;border-radius:3px}
+ #controls{scroll-margin-top:calc(clamp(180px,30svh,256px) + 71px)}
+ #mobileTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:15px}
+ #mobileTabs button{min-height:44px;font-size:13px;padding:8px 4px;white-space:nowrap}
+ .control-panel{margin-bottom:12px}
+ .control-panel[data-active=false]{display:none}
+ .control-panel[data-active=true]{display:block}
+ .mobile-next{display:block;width:100%;min-height:44px;margin:4px 0 12px;color:var(--gold)}
+ .mobile-motion-tools{display:flex;gap:8px;margin-bottom:12px}.mobile-motion-tools button{min-height:44px;flex:1}
+ #continue{min-height:48px}
+ #controls label{margin-bottom:10px}#controls input,#controls select,#controls textarea{font-size:16px}
+ #controls input,#controls select,#controls textarea,#controls button,#controls summary{scroll-margin-top:calc(clamp(180px,30svh,256px) + 80px);scroll-margin-bottom:24px}
+ #controls .note{font-size:12px}
+ #controls #directionChoices button{min-height:51px;padding:10px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+ #controls #directionChoices span{font-size:11px;text-align:right}
+ #stage.expanded{top:0;padding:max(12px,env(safe-area-inset-top)) 4vw max(24px,env(safe-area-inset-bottom));display:block}
+ #stage.expanded .toolbar{position:sticky;top:0;background:#090909;z-index:12;padding:5px 0 9px}
+ #stage.expanded #sample{min-height:calc(100svh - 110px)}
+ #editor.keyboard-open #stage:not(.expanded) #sample{height:126px}
+ #editor.keyboard-open #stage:not(.expanded) #sample .copy p:not(.sector-label){display:none}
+}
+@media(max-width:850px) and (max-height:530px){
+ #stage:not(.expanded) #sample{height:150px}
+ #stage:not(.expanded) #sample .copy p:not(.sector-label){display:none}
+}
 </style>
 </head>
 <body>
@@ -196,29 +287,51 @@ body:has(.expanded){overflow:hidden}
 <h1 id="heading">Imaginez votre site.</h1>
 <nav id="tiers" aria-label="Formule"></nav>
 <section id="editor" class="grid">
-<div>
+<div id="controls">
+<div id="mobileTabs" role="group" aria-label="Réglages de votre site">
+<button type="button" id="tabActivity" aria-controls="panelActivity" aria-pressed="true">Activité</button>
+<button type="button" id="tabStyle" aria-controls="panelStyle" aria-pressed="false">Design</button>
+<button type="button" id="tabMotion" aria-controls="panelMotion" aria-pressed="false">Animations</button>
+</div>
+<section id="panelActivity" class="control-panel" data-active="true" aria-label="Activité et entreprise">
 <label>Entreprise<input id="company" maxlength="70" placeholder="Nom commercial"></label>
 <label>Activité<input list="metiers" id="activity" maxlength="88" placeholder="Ex. Garage automobile à Mons"></label>
 <datalist id="metiers"><option value="Boulangerie"></option><option value="Pâtisserie"></option><option value="Brasserie"></option><option value="Pizzeria"></option><option value="Friterie"></option><option value="Traiteur"></option><option value="Salon de thé"></option><option value="Coiffure"></option><option value="Agence de location immobilière"></option><option value="Promoteur immobilier"></option><option value="Informatique"></option><option value="SaaS comptable"></option><option value="Studio digital"></option><option value="Joaillerie"></option><option value="Haute couture"></option><option value="Ébénisterie"></option><option value="Plomberie"></option><option value="Électricité"></option><option value="Menuiserie"></option><option value="Maçonnerie"></option><option value="Peinture en bâtiment"></option><option value="Paysagiste"></option><option value="Photographe"></option><option value="Avocat"></option><option value="Comptable"></option><option value="Dentiste"></option><option value="Kinésithérapeute"></option><option value="Architecte"></option><option value="Garage automobile"></option><option value="Coach sportif"></option><option value="Entreprise de nettoyage"></option><option value="Librairie"></option><option value="Épicerie"></option><option value="Céramiste"></option><option value="Boutique de vélos"></option><option value="Restaurant"></option><option value="Fleuriste"></option><option value="Barbier"></option><option value="Immobilier"></option><option value="Logiciel"></option></datalist>
 <label>Spécialité<textarea id="details" maxlength="230" rows="2" placeholder="Ex. Entretien, diagnostic, carrosserie"></textarea></label>
+<button type="button" class="mobile-next" id="nextStyle">Choisir mon design →</button>
+</section>
+<section id="panelStyle" class="control-panel" data-active="false" aria-label="Direction visuelle">
+<div class="direction-header"><h2>Direction artistique</h2><p id="sectorSummary" class="note" aria-live="polite"></p></div>
+<div id="directionChoices" role="group" aria-label="Directions adaptées à votre activité"></div>
+<details id="moreDesign"><summary>Personnaliser les détails</summary>
+<label>Secteur du projet<select id="sectorOverride"><option value="">Détection automatique</option></select></label>
 <label>Illustration<select id="artChoice"><option>Selon l’activité</option><option>Gastronomie</option><option>Architecture</option><option>Nature</option><option>Coiffure</option><option>Numérique</option><option>Boutique</option><option>Joaillerie</option><option>Photographie</option><option>Automobile</option><option>Transport</option><option>Sport</option><option>Santé</option><option>Artisanat</option><option>Abstrait</option></select></label>
 <label>Composition<select id="layout"><option value="">Recommandée selon l’activité</option><option value="atelier">Atelier · services et devis</option><option value="editorial">Éditorial · image et récit</option><option value="immersive">Immersif · photo plein écran</option><option value="catalogue">Catalogue · produits et collection</option><option value="minimal">Minimal · clarté et contact</option></select></label>
 <label>Palette<select id="theme"><option value="">Recommandée selon l’activité</option><option>Terracotta</option><option>Minéral</option><option>Botanique</option><option>Graphite</option><option>Champagne</option><option>Ivoire</option><option>Bordeaux</option><option>Océan</option></select></label>
 <label>Référence visuelle (facultatif)<textarea id="referenceInput" rows="2" maxlength="350" placeholder="Lien vers une image ou un site, couleurs, ambiance…"></textarea></label>
 <p class="note">Votre référence sera transmise avec le brief. La maquette ne lit pas encore automatiquement les images externes.</p>
 <label>Action principale<select id="goal"><option value="">Selon l’activité</option><option>Commander à emporter</option><option>Demander un entretien</option><option>Demander une démo</option><option>Demander une visite</option><option>Découvrir la boutique</option><option>Réserver un atelier</option><option>Nous contacter</option><option>Réserver une table</option><option>Prendre rendez-vous</option><option>Demander un devis</option><option>Voir les véhicules</option><option>Découvrir les services</option><option>Réserver un séjour</option><option>Réserver une séance</option></select></label>
+</details>
+<button type="button" class="mobile-next" id="nextMotion">Choisir mon animation →</button>
+</section>
+<section id="panelMotion" class="control-panel" data-active="false" aria-label="Animations">
+<h2>Animation</h2>
+<div id="variants" role="group" aria-label="Choisir une animation" hidden></div>
+<p class="note" id="animationHelp" aria-live="polite"></p>
+<div class="mobile-motion-tools"><button type="button" id="mobileReplay">↻ Rejouer</button><button type="button" id="mobilePause">Pause</button></div>
+</section>
+<p class="note studio-disclaimer">Visuels d’illustration et exemples de services, à valider dans le brief.</p>
+<button class="primary" id="continue" type="button">Préparer ma demande →</button>
 </div>
 <div id="stage">
-<div id="variants" role="group" aria-label="Choisir une animation" hidden></div>
-<div class="toolbar"><span aria-live="polite" id="motion"></span><div class="tools"><button id="replay" type="button">↻ Rejouer</button><button type="button" id="pause">Pause</button><button type="button" id="expand" aria-expanded="false">Agrandir ↗</button></div></div>
+<div class="toolbar"><div class="preview-caption"><span class="live-indicator" aria-hidden="true"></span><span>Aperçu en direct</span><span aria-live="polite" id="motion"></span></div><div class="tools"><button id="replay" type="button">↻ Rejouer</button><button type="button" id="pause">Pause</button><button type="button" id="expand" aria-expanded="false">Plein écran ↗</button></div></div>
 <article id="sample">
 <div class="row"><b id="name"></b><div id="previewNav">CONTACT ↗</div></div>
 <div id="art" aria-hidden="true"><div id="motif" style="display:contents"></div><canvas id="scene"></canvas></div>
 <div class="copy"><p id="sectorLabel" class="sector-label"></p><h2 id="title"></h2><p id="description"></p><span id="action"></span></div>
 <footer id="foot"></footer><div id="sectionPreview" aria-label="Sections indicatives du site"></div>
 </article>
-<p class="note" id="direction" aria-live="polite"></p><p class="note" id="advice"></p><p class="note">Maquette indicative : visuels d’illustration, non contractuels. Les services proposés sont des exemples à valider.</p>
-<button class="primary" id="continue" type="button">Préparer ma demande →</button>
+<p class="note" id="direction" aria-live="polite"></p><p class="note" id="advice"></p>
 </div>
 </section>
 <form id="quote" hidden>
@@ -253,6 +366,7 @@ body:has(.expanded){overflow:hidden}
 (() => {
   const $ = id => document.getElementById(id);
   const offers = window.AurelisOffers.list;
+  const catalog=window.AurelisStudioDirections;
   const form = $('quote'), field = name => form.elements.namedItem(name);
   const live = ['aurelis.ink','www.aurelis.ink'].includes(location.hostname) && location.protocol === 'https:';
   const email = 'julestherasse@gmail.com';
@@ -274,7 +388,9 @@ body:has(.expanded){overflow:hidden}
     Abstrait: Array.from({length:32},(_,i)=>'<ellipse rx="186" ry="76" stroke="var(--light)" stroke-width="1.6" fill="none" transform="rotate('+i*5.625+')"/>').join('')
   };
   const labels = {essential:'Entrée en douceur',signature:'Signature · Gravure en mouvement',prestige:'Prestige · Sculpture interactive'};
-  let offer, busy = false, previousArt, attempt;
+  let offer, busy = false, previousArt, previousVisual, attempt;
+  const sectorChoices=Object.create(null);
+  let renderedSector="";
   const imported = {};
   const métiers = {
   "Boulangerie": [
@@ -484,11 +600,19 @@ body:has(.expanded){overflow:hidden}
     const value=clean(activity);
     return byName.get(value) || (/garage|garagist|mecanicien|mecanique auto|carross|automobil|concession|pneu|detailing|reparation auto|controle technique/.test(value) && !/porte de garage/.test(value) ? métiers['Garage automobile'] : /transport|logistique|livraison|demenag/.test(value) ? ['Transport','Demander un devis','Quel trajet et quel volume faut-il prévoir ?'] : /coach sportif|fitness|salle de sport|musculation/.test(value) ? métiers['Coach sportif'] : /dentiste|kine|medical|physio|cabinet de sante/.test(value) ? métiers.Dentiste : /plomb|electric|menuis|macon|artisan|chauffag|serrur/.test(value) ? métiers.Plomberie : /hotel|gite|chambre d.hote/.test(value) ? ['Architecture','Réserver un séjour','Quelles dates souhaitez-vous réserver ?'] : /logiciel|saas/.test(value) ? métiers.Logiciel : /restaurant|bistro|gastronom/.test(value) ? métiers.Restaurant : /fleuriste|art floral/.test(value) ? métiers.Fleuriste : /barbier|coiff/.test(value) ? métiers.Barbier : /immobili/.test(value) ? métiers.Immobilier : null);
   }
-  function goalFor(activity){return $('goal').value || profile(activity)?.[1] || 'Nous contacter'}
+  function sectorFor(activity=$('activity').value){return catalog.byId[$('sectorOverride').value]||catalog.detect(activity)||catalog.neutral;}
+  function goalFor(activity){
+    if($('goal').value)return $('goal').value;
+    if($('sectorOverride').value)return sectorFor(activity).goal;
+    if(/concession|vente de (voitures|vehicules)/.test(clean(activity)))return 'Voir les véhicules';
+    return profile(activity)?.[1]||sectorFor(activity).goal;
+  }
   function detectedIndustry(activity=$('activity').value, needs=$('details').value) {
     const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
     const a=normalize(activity);
-    const match=profile(activity);
+    const match=profile(activity), sector=sectorFor(activity);
+    const avoidFlowers=/\b(sans|pas de|aucun[e]?|eviter)\s+(?:(?:les?|des?|motifs?|illustrations?)\s+){0,2}(?:fleur|flor|plante|veget)/.test(normalize(needs));
+    if(sector.id!=='neutral')return sector.art==='Nature'&&avoidFlowers?'Abstrait':sector.art;
     if(match && match[0]!=='Nature')return match[0];
     if (!a) return 'Abstrait';
     if (/patiss|restau|boulange|cafe\b|burger|cuisin|traiteur|bistro|gastronom|brasserie|pizzeria|friterie|snack|salon de the/.test(a)) return 'Gastronomie';
@@ -519,23 +643,66 @@ body:has(.expanded){overflow:hidden}
     Artisanat: ['atelier','Minéral','Artisanat & services','Services · Devis',['Prestations','Réalisations','Demander un devis']],
     Abstrait: ['minimal','Ivoire','Services & expertise','À propos · Contact',['Expertise','Notre approche','Nous contacter']]
   };
-  const photos={Automobile:'/assets/studio/garage.webp',Gastronomie:'/assets/studio/food.webp',Nature:'/assets/studio/flora.webp',Architecture:'/assets/studio/architecture.webp'};
+  const defaultPhotos={Automobile:'garage',Gastronomie:'food',Nature:'flora',Architecture:'architecture',Coiffure:'barber',Numérique:'technology',Boutique:'retail',Joaillerie:'jewelry',Photographie:'photography',Transport:'transport',Sport:'fitness',Santé:'health',Artisanat:'craft'};
+  function chosenPreset(activity){const sector=sectorFor(activity);return sector.styles[sectorChoices[sector.id]||0]||sector.styles[0];}
+  function photoFor(activity,needs,art){
+    const sector=sectorFor(activity);
+    // Explicit choice of a different illustration always wins. A negative flower brief
+    // also removes the default photo instead of quietly substituting another flower.
+    if($('artChoice').selectedIndex && art==='Abstrait')return null;
+    if($('artChoice').selectedIndex && art!==sector.art)return defaultPhotos[art]||null;
+    if(sector.photo && art===sector.art)return sector.photo;
+    return defaultPhotos[art]||null;
+  }
+  for(const sector of catalog.sectors){
+    const option=document.createElement('option');
+    option.value=sector.id;option.textContent=sector.label;
+    $('sectorOverride').appendChild(option);
+  }
+  function renderDirectionChoices(activity){
+    const sector=sectorFor(activity), chosen=sectorChoices[sector.id]||0;
+    $('sectorSummary').textContent=sector.id==='neutral'?'Choisissez une direction ou indiquez votre activité.':sector.label+' · 3 directions personnalisables';
+    if(renderedSector!==sector.id){
+      $('directionChoices').textContent='';
+      sector.styles.forEach(([name,layout,theme],index)=>{
+        const b=document.createElement('button');b.type='button';
+        const title=document.createElement('strong');title.textContent=name;
+        const sub=document.createElement('span');sub.textContent=layoutLabels[layout]+' · '+theme;
+        b.appendChild(title);b.appendChild(sub);
+        b.onclick=()=>{sectorChoices[sector.id]=index;$('theme').value='';$('layout').value='';draw();replay();};
+        $('directionChoices').appendChild(b);
+      });
+      renderedSector=sector.id;
+    }
+    for(const [index,b] of Array.from($('directionChoices').children).entries())b.setAttribute('aria-pressed',String(index===chosen));
+  }
   const layoutLabels={atelier:'Atelier / services',editorial:'Éditorial',immersive:'Immersif',catalogue:'Catalogue',minimal:'Minimal'};
-  function direction(activity,needs){return directions[detectedIndustry(activity,needs)]||directions.Abstrait;}
+  function direction(activity,needs){
+    const sector=sectorFor(activity), preset=chosenPreset(activity);
+    if(sector.id==='neutral'){
+      const d=directions[detectedIndustry(activity,needs)]||directions.Abstrait;
+      return [preset[1],preset[2],d[2],d[3],d[4]];
+    }
+    return [preset[1],preset[2],sector.label,sector.nav,sector.sections];
+  }
   function themeFor(activity=$('activity').value,needs=$('details').value){return $('theme').value||direction(activity,needs)[1];}
   function layoutFor(activity=$('activity').value,needs=$('details').value){return $('layout').value||direction(activity,needs)[0];}
   function draw() {
-    const art = industry();
-    if (previousArt !== art) {
-      $('motif').innerHTML = photos[art]
-        ? '<img class="sector-photo" src="'+photos[art]+'" alt="" decoding="async" loading="eager">'
+    const art=industry(),activity=$('activity').value,needs=$('details').value,d=direction(activity,needs);
+    const photo=photoFor(activity,needs,art), visual=art+'|'+(photo||'');
+    if(previousVisual!==visual){
+      $('motif').innerHTML=photo
+        ? '<img class="sector-photo" src="/assets/studio/'+photo+'.webp" alt="" decoding="async" loading="eager">'
         : '<svg viewBox="-220 -220 440 440" aria-hidden="true"><g>'+(plates[art]||plates.Abstrait)+'</g></svg>';
-      previousArt = art;
+      previousVisual=visual;
     }
-    const activity=$('activity').value, needs=$('details').value, d=direction(activity,needs);
+    previousArt=art;
+    renderDirectionChoices(activity);
     $('sample').dataset.style = themeFor(activity,needs);
     $('sample').dataset.layout = layoutFor(activity,needs);
-    $('sample').dataset.photo = photos[art] ? 'true' : 'false';
+    $('sample').dataset.photo=photo?'true':'false';
+    $('sample').dataset.sector=sectorFor(activity).id;
+    $('sample').dataset.preset=String(sectorChoices[sectorFor(activity).id]||0);
     $('sectorLabel').textContent=d[2];
     $('previewNav').textContent=d[3];
     $('sectionPreview').textContent='';
@@ -565,7 +732,7 @@ body:has(.expanded){overflow:hidden}
     }
     if (paused||motion?.matches)refresh();
     $('description').textContent = $('details').value.trim() || ($('activity').value.trim() ? '' : 'Décrivez votre activité pour personnaliser cette maquette.');
-    $('advice').textContent=profile(activity) ? 'Question à proposer à vos visiteurs — '+profile(activity)[2] : 'Décrivez votre spécialité et choisissez l’action à proposer à vos visiteurs.';
+    $('advice').textContent=profile(activity)||sectorFor(activity).id!=='neutral' ? 'Question à proposer à vos visiteurs — '+(profile(activity)?.[2]||sectorFor(activity).question) : 'Décrivez votre spécialité et choisissez l’action à proposer à vos visiteurs.';
     $('action').textContent = goalFor(activity)+' ↗';
     $('foot').textContent = offer.id==='prestige' ? '01   /   Découvrir notre univers' : 'Accueil   ·   À propos';
   }
@@ -758,6 +925,7 @@ body:has(.expanded){overflow:hidden}
     const [key,name,detail]=list[index];
     $('sample').dataset.effect=key;
     $('motion').textContent=detail;
+    $('animationHelp').textContent=detail;
     for(const [i,button] of Array.from($('variants').children).entries()){
       button.setAttribute('aria-pressed',String(i===index));
     }
@@ -768,7 +936,7 @@ body:has(.expanded){overflow:hidden}
     const list=styles[offer.id];
     $('variants').hidden=!list;
     $('variants').textContent='';
-    if(!list){$('sample').dataset.effect='';return;}
+    if(!list){$('sample').dataset.effect='';$('animationHelp').textContent='Animation d’entrée douce incluse dans Essential.';return;}
     list.forEach(([,name,description],i)=>{
       const button=document.createElement('button');
       button.type='button';
@@ -811,7 +979,10 @@ body:has(.expanded){overflow:hidden}
     elapsed=0;paused=false;
     const special=offer.id==='signature'||offer.id==='prestige';
     $('pause').hidden=!special||!!motion?.matches;
-    $('expand').hidden=!special;
+    $('expand').hidden=false;
+    $('mobilePause').hidden=!special||!!motion?.matches;
+    $('mobileReplay').hidden=!!motion?.matches;
+    $('mobilePause').textContent='Pause';
     $('replay').hidden=!!motion?.matches;
     $('pause').textContent='Pause';
     $('sample').classList.remove('play','paused');
@@ -820,15 +991,20 @@ body:has(.expanded){overflow:hidden}
     refresh();
   }
   $('replay').onclick=replay;
+  $('mobileReplay').onclick=replay;
+  $('mobilePause').onclick=()=>$('pause').onclick();
   $('pause').onclick=()=>{
     paused=!paused;
     $('sample').classList.toggle('paused',paused);
     $('pause').textContent=paused?'Reprendre':'Pause';
+    $('mobilePause').textContent=$('pause').textContent;
     if(paused)stopScene();else refresh();
   };
   function expand(on){
     $('stage').classList.toggle('expanded',on);
-    $('expand').textContent=on?'Réduire ↙':'Agrandir ↗';
+    if(on){$('stage').setAttribute('role','dialog');$('stage').setAttribute('aria-modal','true');$('stage').setAttribute('aria-label','Aperçu de votre site');}
+    else{for(const attr of ['role','aria-modal','aria-label'])$('stage').removeAttribute?.(attr);}
+    $('expand').textContent=on?'Fermer l’aperçu':'Plein écran ↗';
     $('expand').setAttribute('aria-expanded',String(on));
     $('stage').scrollTop=0;
     $('tiers').inert=on;
@@ -845,8 +1021,8 @@ body:has(.expanded){overflow:hidden}
     pointer.dy=2*(event.clientY-r.top)/r.height-1;
   };
   $('sample').onpointerleave=()=>{pointer.dx=pointer.dy=0;};
+  if(document.addEventListener)document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('stage').classList.contains('expanded'))expand(false);});
   if(ctx){
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('stage').classList.contains('expanded'))expand(false);});
     document.addEventListener('visibilitychange',refresh);
     window.addEventListener('pageshow',refresh);
     motion.addEventListener('change',replay);
@@ -859,7 +1035,7 @@ body:has(.expanded){overflow:hidden}
   function review(){
     const a=field('activity').value;
     $('review').textContent=offer.id==='elite'?'Étude personnalisée sur devis':[
-      offer.name,industry(a,field('needs').value),goalFor(a),selectedStyle()?.[1],layoutLabels[layoutFor(a,field('needs').value)],themeFor(a,field('needs').value)
+      offer.name,industry(a,field('needs').value),goalFor(a),selectedStyle()?.[1],layoutLabels[layoutFor(a,field('needs').value)],themeFor(a,field('needs').value),sectorFor(a).label,chosenPreset(a)[0]
     ].filter(Boolean).join(' · ');
     field('needs').placeholder=profile(a) ? 'Exemple de question pour vos visiteurs — '+profile(a)[2] : 'Pages, services, fonctionnalités et préférences…';
   }
@@ -913,6 +1089,21 @@ body:has(.expanded){overflow:hidden}
     };
     $('tiers').appendChild(b);
   }
+  const panels=[['Activity','tabActivity','panelActivity'],['Style','tabStyle','panelStyle'],['Motion','tabMotion','panelMotion']];
+  function setPanel(name){
+    for(const [key,tab,panel] of panels){const active=key===name;$(tab).setAttribute('aria-pressed',String(active));$(panel).dataset.active=String(active);}
+    if(window.innerWidth<=850 && $('controls').scrollIntoView){
+      const bounds=$('controls').getBoundingClientRect?.();
+      if(bounds&&bounds.top<0)$('controls').scrollIntoView({block:'start',behavior:'auto'});
+    }
+  }
+  for(const [key,tab] of panels)$(tab).onclick=()=>setPanel(key);
+  $('nextStyle').onclick=()=>setPanel('Style');
+  $('nextMotion').onclick=()=>setPanel('Motion');
+  if(window.visualViewport?.addEventListener){
+    const adaptKeyboard=()=>$('editor').classList.toggle('keyboard-open',window.innerHeight-window.visualViewport.height>130);
+    window.visualViewport.addEventListener('resize',adaptKeyboard);
+  }
   $('editor').addEventListener('input',draw);
   $('editor').addEventListener('change',draw);
   $('continue').onclick=()=>{
@@ -929,6 +1120,7 @@ body:has(.expanded){overflow:hidden}
     for (const id of ['activity','company']) $(id).value=field(id).value;
     $('referenceInput').value=field('references').value;
     choose(offer);
+    setPanel('Activity');
     $('company').focus();
   };
   const val = key => field(key).value.trim();
@@ -939,7 +1131,7 @@ body:has(.expanded){overflow:hidden}
       val('website') && 'Site existant : '+val('website'),
       val('references') && 'Références : '+val('references')
     ];
-    if (offer.id!=='elite') lines.push('Direction visuelle : '+themeFor(val('activity'),val('needs'))+' / '+industry(val('activity'),val('needs')),'Composition : '+layoutLabels[layoutFor(val('activity'),val('needs'))],'Objectif : '+goalFor(val('activity')));
+    if (offer.id!=='elite') lines.push('Direction visuelle : '+themeFor(val('activity'),val('needs'))+' / '+industry(val('activity'),val('needs')),'Composition : '+layoutLabels[layoutFor(val('activity'),val('needs'))],'Secteur : '+sectorFor(val('activity')).label,'Maquette de référence : '+chosenPreset(val('activity'))[0],'Objectif : '+goalFor(val('activity')));
     if (selectedStyle()) lines.push('Animation choisie : '+selectedStyle()[1]);
     return {offer:offer.name,priceLabel:offer.priceLabel.fr,contactName:val('contactName'),company:val('company'),
       email:val('email'),phone:val('phone'),country:val('country'),projectType:val('projectType'),
