@@ -3,7 +3,7 @@ on:
   push:
     branches:
       - qa/mobile-release-verification-20261230
-workflow_dispatch:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
