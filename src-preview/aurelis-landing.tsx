@@ -152,11 +152,11 @@ function setupCinematicScroll(root: HTMLElement): () => void {
       });
 
       introTimeline
-        .fromTo(introLogo, { scale: 1, opacity: 1 }, { scale: cinematicMobile ? 4.4 : 6.8, opacity: 0.12, duration: 0.52 }, 0)
+        .fromTo(introLogo, { scale: 1, opacity: 1 }, { scale: cinematicMobile ? 1.04 : 6.8, opacity: cinematicMobile ? 0.55 : 0.12, duration: 0.52 }, 0)
         .fromTo(introFrame, { scale: 0.55, rotation: -20, opacity: 0.35 }, { scale: 1.65, rotation: 18, opacity: 0.95, duration: 0.7 }, 0)
         .fromTo(introLight, { xPercent: -145, opacity: 0 }, { xPercent: 65, opacity: 1, duration: 0.24 }, 0.18)
-        .fromTo(introMessage, { y: 90, opacity: 0, clipPath: "inset(100% 0 0 0)" }, { y: 0, opacity: 1, clipPath: "inset(0% 0 0 0)", ease: "power2.out", duration: 0.25 }, 0.55)
-        .to(introLogo, { xPercent: -30, yPercent: -220, scale: 1.25, opacity: 0.22, duration: 0.4 }, 0.62)
+        .fromTo(introMessage, { y: cinematicMobile ? 12 : 90, opacity: cinematicMobile ? 1 : 0, clipPath: cinematicMobile ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)" }, { y: 0, opacity: 1, clipPath: "inset(0% 0 0 0)", ease: "power2.out", duration: 0.25 }, cinematicMobile ? 0 : 0.55)
+        .to(introLogo, { xPercent: cinematicMobile ? 0 : -30, yPercent: cinematicMobile ? -100 : -220, scale: cinematicMobile ? 0.85 : 1.25, opacity: 0.22, duration: 0.4 }, 0.62)
         .to(introWash, { opacity: 1, duration: 0.32 }, 0.72);
       if (introFilament) {
         introTimeline.fromTo(introFilament, { xPercent: -8, yPercent: 8, scale: 0.88, rotation: -5, opacity: 0.55 }, { xPercent: 6, yPercent: -6, scale: 1.12, rotation: 5, opacity: 0.85, duration: 0.85 }, 0);
@@ -585,7 +585,7 @@ export function AurelisLanding({ offers }: Props) {
           <div className="aurelis-cinema-message">
             <p className="aurelis-kicker">Entrer dans l’expérience</p>
             <h1 className="aurelis-display">Le digital<br /><em>avec une signature.</em></h1>
-            <p>Faites défiler pour découvrir la direction.</p>
+            <p>Faites défiler pour découvrir la direction.</p><a className="aurelis-intro-mobile-cta aurelis-button aurelis-button-gold" href="/studio/">Démarrer mon projet <Arrow /></a>
           </div>
           <div className="aurelis-cinema-index" aria-hidden="true">00 <span /> 01</div>
         </div>

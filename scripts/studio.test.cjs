@@ -185,3 +185,55 @@ test('La liste suggère 40 activités et conserve un motif défini pour chacune'
     assert.match(e.advice.textContent,/Question à proposer/);
   }
 });
+test('Garage automobile : vraie photo, disposition, navigation et brief adaptés',async()=>{
+  const {e,fields,submit}=open('signature');
+  e.activity.value='Garage automobile à Mons';
+  e.company.value='Garage Test';
+  e.details.value='Entretien et diagnostic';
+  e.editor.oninput();
+  assert.equal(e.sample.dataset.layout,'atelier');
+  assert.equal(e.sample.dataset.style,'Graphite');
+  assert.equal(e.sample.dataset.photo,'true');
+  assert.match(e.motif.innerHTML,/garage\.webp/);
+  assert.match(e.action.textContent,/Prendre rendez-vous/);
+  assert.deepEqual(e.sectionPreview.children.map(c=>c.textContent),['Entretien & révision','Diagnostic','Prendre rendez-vous']);
+  e.referenceInput.value='https://example.com/image — atelier lumineux';
+  e.continue.onclick();
+  assert.equal(fields.references.value,e.referenceInput.value);
+  fields.consent.checked=true;
+  await submit();
+  assert.match(e.draft.value,/Direction visuelle : Graphite \/ Automobile/);
+  assert.match(e.draft.value,/Composition : Atelier \/ services/);
+  assert.match(e.draft.value,/Références : https:\/\/example.com\/image/);
+});
+test('Photo et structure suivent le métier et les choix manuels restent prioritaires',()=>{
+  const {e}=open('prestige');
+  for(const [activity,layout,theme,image] of [
+    ['Restaurant gastronomique','immersive','Bordeaux','food'],
+    ['Fleuriste','editorial','Botanique','flora'],
+    ['Architecte','editorial','Ivoire','architecture'],
+    ['Garage indépendant','atelier','Graphite','garage']
+  ]){
+    e.activity.value=activity;
+    e.editor.oninput();
+    assert.equal(e.sample.dataset.layout,layout);
+    assert.equal(e.sample.dataset.style,theme);
+    assert.match(e.motif.innerHTML,new RegExp(image+'\\.webp'));
+    assert.equal(e.sectionPreview.children.length,3);
+  }
+  e.theme.value='Champagne';
+  e.layout.value='minimal';
+  e.artChoice.selectedIndex=1;
+  e.artChoice.value='Abstrait';
+  e.editor.oninput();
+  assert.equal(e.sample.dataset.layout,'minimal');
+  assert.equal(e.sample.dataset.style,'Champagne');
+  assert.equal(e.sample.dataset.photo,'false');
+  assert.doesNotMatch(e.motif.innerHTML,/garage\.webp/);
+});
+test('Les photos de démonstration sont présentes localement',()=>{
+  for(const name of ['garage','food','flora','architecture']){
+    const file=read('assets/studio/'+name+'.webp');
+    assert.match(file.slice(0,4),/RIFF/);
+  }
+});

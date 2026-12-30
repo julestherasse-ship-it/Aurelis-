@@ -179,3 +179,26 @@ test('prerendered content remains available without JavaScript', async ({ browse
   await expect(page.locator('.aurelis-submit')).toBeDisabled();
   await context.close();
 });
+
+test('mobile intro keeps the complete logo and direct Studio action', async ({ browser }) => {
+  for (const width of [320, 390, 430]) {
+    const context = await browser.newContext({ viewport: { width, height: 780 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto(preview);
+    await dismissConsent(page);
+    const logo = page.locator('.aurelis-cinema-logo');
+    await expect(page.locator('.aurelis-intro-mobile-cta')).toBeVisible();
+    for (const progress of [0, .2, .4, .6, .85, 1]) {
+      await page.evaluate((value) => {
+        const intro = document.querySelector('.aurelis-cinema-intro');
+        window.scrollTo(0, (intro.offsetHeight - window.innerHeight) * value);
+      }, progress);
+      await page.waitForTimeout(500);
+      const bounds = await logo.boundingBox();
+      expect(bounds.x, 'logo left at '+width+' / '+progress).toBeGreaterThanOrEqual(-1);
+      expect(bounds.x + bounds.width, 'logo right at '+width+' / '+progress).toBeLessThanOrEqual(width + 1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
+    }
+    await context.close();
+  }
+});

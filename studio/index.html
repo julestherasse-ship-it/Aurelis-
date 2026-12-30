@@ -128,7 +128,67 @@ body:has(.expanded){overflow:hidden}
  .play[data-tier=prestige][data-effect=terrain] #art{animation-name:horizon}
  .play[data-tier=prestige][data-effect=aurora] #art{animation-name:fan}
 }
-.summary:not(:empty),details{padding:16px;border:1px solid #826e44;border-radius:12px;margin:14px 0;line-height:1.55;overflow-wrap:anywhere}summary{cursor:pointer}#advice{line-height:1.55}input,select,textarea{min-width:0}button:focus-visible,summary:focus-visible{outline:3px solid #d5b66e;outline-offset:3px}@media(max-width:850px){input,select,textarea{font-size:16px}#stage{min-width:0}.tools button{min-height:44px}.toolbar{flex-wrap:wrap}.row b,.copy,.word{overflow-wrap:anywhere}#quote button{max-width:100%}}</style>
+.summary:not(:empty),details{padding:16px;border:1px solid #826e44;border-radius:12px;margin:14px 0;line-height:1.55;overflow-wrap:anywhere}summary{cursor:pointer}#advice{line-height:1.55}input,select,textarea{min-width:0}button:focus-visible,summary:focus-visible{outline:3px solid #d5b66e;outline-offset:3px}@media(max-width:850px){input,select,textarea{font-size:16px}#stage{min-width:0}.tools button{min-height:44px}.toolbar{flex-wrap:wrap}.row b,.copy,.word{overflow-wrap:anywhere}#quote button{max-width:100%}}
+/* Visual family, independent from subscription tier; manual choices remain editable. */
+#sample[data-style="Graphite"]{--ink:#121923;--paper:#edf1f4;--tone:#344651;--light:#bcd3de}
+#sample[data-style="Champagne"]{--ink:#392f25;--paper:#faf1e0;--tone:#80674b;--light:#eed3a2}
+#sample[data-style="Ivoire"]{--ink:#272925;--paper:#f6f3eb;--tone:#797b6b;--light:#dedac7}
+#sample[data-style="Bordeaux"]{--ink:#351e25;--paper:#fdf0e8;--tone:#7e3345;--light:#f9c48e}
+#sample[data-style="Océan"]{--ink:#152e43;--paper:#eef9fb;--tone:#226a85;--light:#a5e5ee}
+#sample .sector-label{font:650 clamp(10px,1.8cqw,13px)/1.35 system-ui;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:inherit}
+#sample .row{position:relative;z-index:2;gap:12px;width:100%}
+#sample .row b{max-width:48%}
+#previewNav{text-align:right;font-size:clamp(10px,1.5cqw,12px);max-width:50%;overflow-wrap:anywhere}
+#sample .sector-photo{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;object-position:58% center}
+#sample[data-photo=true] #scene{z-index:1;opacity:.28;mix-blend-mode:screen}
+#sample[data-photo=true] #art:after{z-index:2;pointer-events:none}
+#sectionPreview{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin-top:15px;order:5}
+#sectionPreview span{padding:9px 7px;font-size:clamp(10px,1.5cqw,14px);border:1px solid currentColor;border-radius:4px;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+#sample[data-layout=atelier]{text-align:left;align-items:flex-start;padding:5%;background:var(--ink);color:var(--paper);min-height:480px}
+#sample[data-layout=atelier] #art{position:absolute;inset:0 0 0 auto;width:55%;height:100%;border-radius:0;order:0;background:var(--tone)}
+#sample[data-layout=atelier] #art:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,var(--ink),transparent 90%);transform:none}
+#sample[data-layout=atelier] #art svg{width:80%;height:auto;max-height:70%}
+#sample[data-layout=atelier] .row div,#sample[data-layout=immersive] .row div{color:var(--paper);text-shadow:0 1px 5px #000b}
+#sample[data-layout=atelier] .copy{margin:8% 0;max-width:63%;order:0;text-align:left}
+#sample[data-layout=atelier] h2{font:800 clamp(28px,6.6cqw,76px)/1.03 system-ui;letter-spacing:-.055em;font-style:normal;text-transform:none;text-wrap:balance}
+#sample[data-layout=atelier] #action{background:var(--light);color:var(--ink);border-radius:4px;border:none;text-shadow:none}
+#sample[data-layout=atelier] footer{display:none}
+#sample[data-layout=immersive]{text-align:left;align-items:flex-start;padding:5%;background:var(--ink);color:var(--paper)}
+#sample[data-layout=immersive] #art{position:absolute;inset:0;width:100%;height:100%;order:0;border-radius:0;background:var(--tone)}
+#sample[data-layout=immersive] #art:after{inset:0;position:absolute;content:"";background:linear-gradient(90deg,#0b0c0de8,#0b0c0d26),linear-gradient(0deg,#0b0c0dc9,transparent 55%);transform:none}
+#sample[data-layout=immersive] .copy{order:0;margin:9% 0 5%;max-width:70%;color:#fffaf0;text-shadow:0 2px 12px #0009}
+#sample[data-layout=immersive] h2{font:normal clamp(31px,7cqw,86px)/1.04 Georgia;letter-spacing:-.04em;text-transform:none}
+#sample[data-layout=immersive] #action{background:var(--paper);color:var(--ink);border:0;text-shadow:none}
+#sample[data-layout=immersive] footer{display:none}
+#sample[data-layout=editorial],#sample[data-layout=catalogue],#sample[data-layout=minimal]{min-height:0;background:var(--paper);color:var(--ink);text-align:left;align-items:stretch;padding:5%}
+#sample[data-layout=editorial] #art,#sample[data-layout=catalogue] #art,#sample[data-layout=minimal] #art{position:relative;inset:auto;width:100%;height:clamp(180px,32cqw,310px);border-radius:4px;order:1;background:var(--tone)}
+#sample[data-layout=editorial] #art:after,#sample[data-layout=catalogue] #art:after,#sample[data-layout=minimal] #art:after{display:none}
+#sample[data-layout=editorial] #art svg,#sample[data-layout=catalogue] #art svg,#sample[data-layout=minimal] #art svg{display:block;width:auto;height:82%;margin:0 auto}
+#sample[data-layout=editorial] .copy,#sample[data-layout=catalogue] .copy,#sample[data-layout=minimal] .copy{order:2;max-width:100%;margin:20px 0 10px;text-shadow:none}
+#sample[data-layout=editorial] h2{font:normal clamp(29px,6.4cqw,78px)/1.05 Georgia;text-transform:none}
+#sample[data-layout=catalogue] h2,#sample[data-layout=minimal] h2{font:700 clamp(28px,6cqw,64px)/1.1 system-ui;letter-spacing:-.05em;text-transform:none}
+#sample[data-layout=minimal] #art{height:clamp(100px,20cqw,220px);order:3}
+#sample[data-layout=editorial] .row div,#sample[data-layout=catalogue] .row div,#sample[data-layout=minimal] .row div{color:var(--ink);text-shadow:none}
+#sample[data-layout=editorial] #action,#sample[data-layout=catalogue] #action,#sample[data-layout=minimal] #action{background:var(--ink);color:var(--paper);border:none;text-shadow:none}
+#sample[data-layout=editorial] footer,#sample[data-layout=catalogue] footer,#sample[data-layout=minimal] footer{display:none}
+#sample[data-layout=editorial] .word,#sample[data-layout=catalogue] .word,#sample[data-layout=minimal] .word,#sample[data-layout=atelier] .word,#sample[data-layout=immersive] .word{font:inherit;color:inherit;text-transform:inherit}
+#sample[data-layout=editorial] .copy p,#sample[data-layout=catalogue] .copy p,#sample[data-layout=minimal] .copy p{max-width:100%}
+#sample[data-layout=catalogue] #sectionPreview span{padding:18px 8px;background:var(--light);border-color:transparent}
+#sample[data-tier=signature][data-layout=atelier] .row,#sample[data-tier=signature][data-layout=immersive] .row{padding:0}
+#sample[data-tier=essential] #art svg{height:auto;max-height:80%}
+@container(max-width:480px){
+  #sample[data-layout=atelier]{min-height:510px}
+  #sample[data-layout=atelier] #art{width:100%;height:62%;inset:0 0 auto}
+  #sample[data-layout=atelier] #art:after{background:linear-gradient(0deg,var(--ink),transparent 80%),linear-gradient(90deg,#0b0c0d66,transparent)}
+  #sample[data-layout=atelier] .copy{max-width:100%;margin:65% 0 4%;text-shadow:0 2px 13px #0009}
+  #sample[data-layout=atelier] .copy p,#sample[data-layout=immersive] .copy p{max-width:100%}
+  #sample[data-layout=immersive] .copy{max-width:100%;margin-top:35%}
+  #sample[data-layout=immersive] #art:after{background:linear-gradient(0deg,#0b0c0df2,transparent 95%)}
+  #sectionPreview{grid-template-columns:1fr}
+  #sectionPreview span{font-size:12px;text-align:left;padding:7px 10px}
+}
+@media(min-width:851px){#stage{min-width:0;align-self:start}}
+</style>
 </head>
 <body>
 <header><a class="brand" href="/">Aurelis / Studio</a><a href="/offres/">Toutes les offres</a></header>
@@ -137,24 +197,27 @@ body:has(.expanded){overflow:hidden}
 <nav id="tiers" aria-label="Formule"></nav>
 <section id="editor" class="grid">
 <div>
-<label>Entreprise<input id="company" maxlength="70" placeholder="Maison Sola"></label>
-<label>Activité<input list="metiers" id="activity" maxlength="88" placeholder="Pâtisserie artisanale à Mons"></label>
+<label>Entreprise<input id="company" maxlength="70" placeholder="Nom commercial"></label>
+<label>Activité<input list="metiers" id="activity" maxlength="88" placeholder="Ex. Garage automobile à Mons"></label>
 <datalist id="metiers"><option value="Boulangerie"></option><option value="Pâtisserie"></option><option value="Brasserie"></option><option value="Pizzeria"></option><option value="Friterie"></option><option value="Traiteur"></option><option value="Salon de thé"></option><option value="Coiffure"></option><option value="Agence de location immobilière"></option><option value="Promoteur immobilier"></option><option value="Informatique"></option><option value="SaaS comptable"></option><option value="Studio digital"></option><option value="Joaillerie"></option><option value="Haute couture"></option><option value="Ébénisterie"></option><option value="Plomberie"></option><option value="Électricité"></option><option value="Menuiserie"></option><option value="Maçonnerie"></option><option value="Peinture en bâtiment"></option><option value="Paysagiste"></option><option value="Photographe"></option><option value="Avocat"></option><option value="Comptable"></option><option value="Dentiste"></option><option value="Kinésithérapeute"></option><option value="Architecte"></option><option value="Garage automobile"></option><option value="Coach sportif"></option><option value="Entreprise de nettoyage"></option><option value="Librairie"></option><option value="Épicerie"></option><option value="Céramiste"></option><option value="Boutique de vélos"></option><option value="Restaurant"></option><option value="Fleuriste"></option><option value="Barbier"></option><option value="Immobilier"></option><option value="Logiciel"></option></datalist>
-<label>Spécialité<textarea id="details" maxlength="230" rows="2" placeholder="Tartes de saison et gâteaux sur commande"></textarea></label>
-<label>Illustration<select id="artChoice"><option>Selon l’activité</option><option>Gastronomie</option><option>Architecture</option><option>Nature</option><option>Coiffure</option><option>Numérique</option><option>Boutique</option><option>Joaillerie</option><option>Photographie</option><option>Abstrait</option></select></label>
-<label>Palette<select id="theme"><option>Terracotta</option><option>Minéral</option><option>Botanique</option></select></label>
-<label>Action principale<select id="goal"><option value="">Selon l’activité</option><option>Commander à emporter</option><option>Demander un entretien</option><option>Demander une démo</option><option>Demander une visite</option><option>Découvrir la boutique</option><option>Réserver un atelier</option><option>Nous contacter</option><option>Réserver une table</option><option>Prendre rendez-vous</option><option>Demander un devis</option></select></label>
+<label>Spécialité<textarea id="details" maxlength="230" rows="2" placeholder="Ex. Entretien, diagnostic, carrosserie"></textarea></label>
+<label>Illustration<select id="artChoice"><option>Selon l’activité</option><option>Gastronomie</option><option>Architecture</option><option>Nature</option><option>Coiffure</option><option>Numérique</option><option>Boutique</option><option>Joaillerie</option><option>Photographie</option><option>Automobile</option><option>Transport</option><option>Sport</option><option>Santé</option><option>Artisanat</option><option>Abstrait</option></select></label>
+<label>Composition<select id="layout"><option value="">Recommandée selon l’activité</option><option value="atelier">Atelier · services et devis</option><option value="editorial">Éditorial · image et récit</option><option value="immersive">Immersif · photo plein écran</option><option value="catalogue">Catalogue · produits et collection</option><option value="minimal">Minimal · clarté et contact</option></select></label>
+<label>Palette<select id="theme"><option value="">Recommandée selon l’activité</option><option>Terracotta</option><option>Minéral</option><option>Botanique</option><option>Graphite</option><option>Champagne</option><option>Ivoire</option><option>Bordeaux</option><option>Océan</option></select></label>
+<label>Référence visuelle (facultatif)<textarea id="referenceInput" rows="2" maxlength="350" placeholder="Lien vers une image ou un site, couleurs, ambiance…"></textarea></label>
+<p class="note">Votre référence sera transmise avec le brief. La maquette ne lit pas encore automatiquement les images externes.</p>
+<label>Action principale<select id="goal"><option value="">Selon l’activité</option><option>Commander à emporter</option><option>Demander un entretien</option><option>Demander une démo</option><option>Demander une visite</option><option>Découvrir la boutique</option><option>Réserver un atelier</option><option>Nous contacter</option><option>Réserver une table</option><option>Prendre rendez-vous</option><option>Demander un devis</option><option>Voir les véhicules</option><option>Découvrir les services</option><option>Réserver un séjour</option><option>Réserver une séance</option></select></label>
 </div>
 <div id="stage">
 <div id="variants" role="group" aria-label="Choisir une animation" hidden></div>
 <div class="toolbar"><span aria-live="polite" id="motion"></span><div class="tools"><button id="replay" type="button">↻ Rejouer</button><button type="button" id="pause">Pause</button><button type="button" id="expand" aria-expanded="false">Agrandir ↗</button></div></div>
 <article id="sample">
-<div class="row"><b id="name"></b><div>CONTACT ↗</div></div>
-<div id="art" aria-hidden="true"><canvas id="scene"></canvas><div id="motif" style="display:contents"></div></div>
-<div class="copy"><h2 id="title"></h2><p id="description"></p><span id="action"></span></div>
-<footer id="foot"></footer>
+<div class="row"><b id="name"></b><div id="previewNav">CONTACT ↗</div></div>
+<div id="art" aria-hidden="true"><div id="motif" style="display:contents"></div><canvas id="scene"></canvas></div>
+<div class="copy"><p id="sectorLabel" class="sector-label"></p><h2 id="title"></h2><p id="description"></p><span id="action"></span></div>
+<footer id="foot"></footer><div id="sectionPreview" aria-label="Sections indicatives du site"></div>
 </article>
-<p class="note" id="advice"></p><p class="note">Maquette indicative. Les textes et les illustrations se mettent à jour dans votre navigateur.</p>
+<p class="note" id="direction" aria-live="polite"></p><p class="note" id="advice"></p><p class="note">Maquette indicative : visuels d’illustration, non contractuels. Les services proposés sont des exemples à valider.</p>
 <button class="primary" id="continue" type="button">Préparer ma demande →</button>
 </div>
 </section>
@@ -204,6 +267,10 @@ body:has(.expanded){overflow:hidden}
     Boutique:'<path d="M-140 -80H140L164 175H-164Z" fill="var(--ink)"/><path d="M-82 -48V-90A82 82 0 0 1 82 -90V-48" stroke="var(--light)" stroke-width="14" fill="none"/><path d="M-60 50H60" stroke="var(--light)" stroke-width="6"/>',
     Joaillerie:'<circle r="186" fill="var(--ink)"/><path d="M-155 -40L-85 -110H85L155 -40L0 132ZM-155 -40H155M-85 -110L0 132L85 -110M-60 -40L0 -110L60 -40" fill="none" stroke="var(--light)" stroke-width="6"/>',
     Nature: '<circle r="166" fill="var(--light)"/>'+Array.from({length:11},(_,i)=>'<path d="M0 0Q-86 -67 0 -190Q74 -84 0 0" fill="'+(i%2?'var(--paper)':'var(--ink)')+'" transform="rotate('+i*360/11+')"/>').join('')+'<circle r="47" fill="var(--tone)"/><circle r="30" fill="var(--light)"/>',
+    Transport: '<rect x="-166" y="-75" width="216" height="120" rx="8" fill="var(--paper)"/><path d="M50 -47H115L166 8V45H50Z" fill="var(--light)"/><circle cx="-108" cy="55" r="37" fill="var(--ink)"/><circle cx="109" cy="55" r="37" fill="var(--ink)"/><path d="M-210 -35H-160M-195 0H-160" stroke="var(--light)" stroke-width="8"/>',
+    Sport: '<g stroke="var(--paper)" stroke-width="22" stroke-linecap="round"><path d="M-110 0H110M-110 -65V65M110 -65V65M-144 -35V35M144 -35V35"/></g>',
+    Santé: '<circle r="175" fill="var(--paper)"/><path d="M-39 -110H39V-39H110V39H39V110H-39V39H-110V-39H-39Z" fill="var(--tone)"/>',
+    Artisanat: '<path d="M-150 145L68 -70Q32 -145 87 -176L117 -115 155 -101 176 -146Q205 -73 136 -33L-82 185Z" fill="var(--paper)"/>',
     Abstrait: Array.from({length:32},(_,i)=>'<ellipse rx="186" ry="76" stroke="var(--light)" stroke-width="1.6" fill="none" transform="rotate('+i*5.625+')"/>').join('')
   };
   const labels = {essential:'Entrée en douceur',signature:'Signature · Gravure en mouvement',prestige:'Prestige · Sculpture interactive'};
@@ -291,27 +358,27 @@ body:has(.expanded){overflow:hidden}
     "Quelles dimensions faut-il prévoir ?"
   ],
   "Plomberie": [
-    "Architecture",
+    "Artisanat",
     "Demander un devis",
     "Quelle installation est concernée ?"
   ],
   "Électricité": [
-    "Architecture",
+    "Artisanat",
     "Demander un devis",
     "Quelles pièces faut-il équiper ?"
   ],
   "Menuiserie": [
-    "Architecture",
+    "Artisanat",
     "Demander un devis",
     "Quelles ouvertures souhaitez-vous remplacer ?"
   ],
   "Maçonnerie": [
-    "Architecture",
+    "Artisanat",
     "Demander un devis",
     "Quelle surface concerne le chantier ?"
   ],
   "Peinture en bâtiment": [
-    "Architecture",
+    "Artisanat",
     "Demander un devis",
     "Quels supports faut-il peindre ?"
   ],
@@ -336,12 +403,12 @@ body:has(.expanded){overflow:hidden}
     "Quelle est la taille de votre structure ?"
   ],
   "Dentiste": [
-    "Abstrait",
+    "Santé",
     "Prendre rendez-vous",
     "Quel horaire vous conviendrait ?"
   ],
   "Kinésithérapeute": [
-    "Abstrait",
+    "Santé",
     "Prendre rendez-vous",
     "Quelles sont vos disponibilités ?"
   ],
@@ -351,12 +418,12 @@ body:has(.expanded){overflow:hidden}
     "Où se trouve votre projet ?"
   ],
   "Garage automobile": [
-    "Abstrait",
+    "Automobile",
     "Prendre rendez-vous",
     "Quel modèle de véhicule possédez-vous ?"
   ],
   "Coach sportif": [
-    "Abstrait",
+    "Sport",
     "Prendre rendez-vous",
     "Quel objectif sportif visez-vous ?"
   ],
@@ -415,16 +482,16 @@ body:has(.expanded){overflow:hidden}
   const byName=new Map(Object.entries(métiers).map(([name,value])=>[clean(name),value]));
   function profile(activity){
     const value=clean(activity);
-    return byName.get(value) || (/logiciel|saas/.test(value) ? métiers.Logiciel : /restaurant|bistro|gastronom/.test(value) ? métiers.Restaurant : /fleuriste|art floral/.test(value) ? métiers.Fleuriste : /barbier|coiff/.test(value) ? métiers.Barbier : /immobili/.test(value) ? métiers.Immobilier : null);
+    return byName.get(value) || (/garage|garagist|mecanicien|mecanique auto|carross|automobil|concession|pneu|detailing|reparation auto|controle technique/.test(value) && !/porte de garage/.test(value) ? métiers['Garage automobile'] : /transport|logistique|livraison|demenag/.test(value) ? ['Transport','Demander un devis','Quel trajet et quel volume faut-il prévoir ?'] : /coach sportif|fitness|salle de sport|musculation/.test(value) ? métiers['Coach sportif'] : /dentiste|kine|medical|physio|cabinet de sante/.test(value) ? métiers.Dentiste : /plomb|electric|menuis|macon|artisan|chauffag|serrur/.test(value) ? métiers.Plomberie : /hotel|gite|chambre d.hote/.test(value) ? ['Architecture','Réserver un séjour','Quelles dates souhaitez-vous réserver ?'] : /logiciel|saas/.test(value) ? métiers.Logiciel : /restaurant|bistro|gastronom/.test(value) ? métiers.Restaurant : /fleuriste|art floral/.test(value) ? métiers.Fleuriste : /barbier|coiff/.test(value) ? métiers.Barbier : /immobili/.test(value) ? métiers.Immobilier : null);
   }
   function goalFor(activity){return $('goal').value || profile(activity)?.[1] || 'Nous contacter'}
-  function industry(activity=$('activity').value, needs=$('details').value) {
-    if ($('artChoice').selectedIndex) return $('artChoice').value;
+  function detectedIndustry(activity=$('activity').value, needs=$('details').value) {
     const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
     const a=normalize(activity);
     const match=profile(activity);
     if(match && match[0]!=='Nature')return match[0];
-    if (!a || /patiss|restau|boulange|cafe\b|burger|cuisin|traiteur|bistro|gastronom|brasserie|pizzeria|friterie|snack|salon de the/.test(a)) return 'Gastronomie';
+    if (!a) return 'Abstrait';
+    if (/patiss|restau|boulange|cafe\b|burger|cuisin|traiteur|bistro|gastronom|brasserie|pizzeria|friterie|snack|salon de the/.test(a)) return 'Gastronomie';
     if (/barbi|barber|coiff/.test(a)) return 'Coiffure';
     if (/logiciel|saas|numerique|informatique|developpement web/.test(a)) return 'Numérique';
     if (match?.[0]==="Nature" || /fleur|florist|floral|jardin|paysag/.test(a)) {
@@ -433,15 +500,54 @@ body:has(.expanded){overflow:hidden}
     if (/archi|immob|batim|travaux|hotel/.test(a)) return 'Architecture';
     return 'Abstrait';
   }
+  function industry(activity=$('activity').value, needs=$('details').value) {
+    return $('artChoice').selectedIndex ? $('artChoice').value : detectedIndustry(activity,needs);
+  }
+  const directions = {
+    Automobile: ['atelier','Graphite','Automobile & atelier','Services · Entretien · Contact',['Entretien & révision','Diagnostic','Prendre rendez-vous']],
+    Gastronomie: ['immersive','Bordeaux','Table & savoir-faire','Carte · Réservation',['Carte & spécialités','Notre ambiance','Réserver']],
+    Architecture: ['editorial','Ivoire','Architecture & lieux','Projets · Contact',['Sélection de projets','Notre approche','Demander une visite']],
+    Nature: ['editorial','Botanique','Nature & création','Collections · Contact',['Compositions','Occasions','Sur mesure']],
+    Coiffure: ['editorial','Champagne','Beauté & soin','Prestations · Rendez-vous',['Prestations','Notre univers','Rendez-vous']],
+    Numérique: ['minimal','Océan','Solutions numériques','Fonctionnalités · Démo',['Fonctionnalités','Comment ça marche','Demander une démo']],
+    Boutique: ['catalogue','Ivoire','Commerce & sélection','Collections · Contact',['Collections','Nouveautés','Nous contacter']],
+    Joaillerie: ['editorial','Champagne','Création & précision','Collections · Contact',['Collections','Savoir-faire','Sur mesure']],
+    Photographie: ['immersive','Graphite','Portfolio & création','Portfolio · Contact',['Portfolio','Séances','Demander un devis']],
+    Transport: ['atelier','Minéral','Transport & logistique','Services · Devis',['Services','Zones desservies','Demander un devis']],
+    Sport: ['atelier','Graphite','Sport & accompagnement','Programmes · Contact',['Programmes','Séances','Prendre rendez-vous']],
+    Santé: ['minimal','Océan','Santé & accompagnement','Cabinet · Rendez-vous',['Prestations','Informations pratiques','Rendez-vous']],
+    Artisanat: ['atelier','Minéral','Artisanat & services','Services · Devis',['Prestations','Réalisations','Demander un devis']],
+    Abstrait: ['minimal','Ivoire','Services & expertise','À propos · Contact',['Expertise','Notre approche','Nous contacter']]
+  };
+  const photos={Automobile:'/assets/studio/garage.webp',Gastronomie:'/assets/studio/food.webp',Nature:'/assets/studio/flora.webp',Architecture:'/assets/studio/architecture.webp'};
+  const layoutLabels={atelier:'Atelier / services',editorial:'Éditorial',immersive:'Immersif',catalogue:'Catalogue',minimal:'Minimal'};
+  function direction(activity,needs){return directions[detectedIndustry(activity,needs)]||directions.Abstrait;}
+  function themeFor(activity=$('activity').value,needs=$('details').value){return $('theme').value||direction(activity,needs)[1];}
+  function layoutFor(activity=$('activity').value,needs=$('details').value){return $('layout').value||direction(activity,needs)[0];}
   function draw() {
     const art = industry();
     if (previousArt !== art) {
-      $('motif').innerHTML = '<svg viewBox="-220 -220 440 440" aria-hidden="true"><g>'+plates[art]+'</g></svg>';
+      $('motif').innerHTML = photos[art]
+        ? '<img class="sector-photo" src="'+photos[art]+'" alt="" decoding="async" loading="eager">'
+        : '<svg viewBox="-220 -220 440 440" aria-hidden="true"><g>'+(plates[art]||plates.Abstrait)+'</g></svg>';
       previousArt = art;
     }
-    $('sample').dataset.style = $('theme').value;
-    $('name').textContent = $('company').value.trim() || 'Maison Sola';
-    const title=$('activity').value.trim() || 'Pâtisserie artisanale à Mons';
+    const activity=$('activity').value, needs=$('details').value, d=direction(activity,needs);
+    $('sample').dataset.style = themeFor(activity,needs);
+    $('sample').dataset.layout = layoutFor(activity,needs);
+    $('sample').dataset.photo = photos[art] ? 'true' : 'false';
+    $('sectorLabel').textContent=d[2];
+    $('previewNav').textContent=d[3];
+    $('sectionPreview').textContent='';
+    for(const title of d[4]){
+      const section=document.createElement('span');
+      section.textContent=title;
+      $('sectionPreview').appendChild(section);
+    }
+    $('direction').textContent='Direction : '+layoutLabels[layoutFor(activity,needs)]+' · '+themeFor(activity,needs)+' · '+art;
+
+    $('name').textContent = $('company').value.trim() || 'Votre entreprise';
+    const title=$('activity').value.trim() || 'Votre futur site';
     const titleKey=offer.id+'|'+title;
     if ($('title').dataset.key!==titleKey) {
       $('title').dataset.key=titleKey;
@@ -458,8 +564,7 @@ body:has(.expanded){overflow:hidden}
       }
     }
     if (paused||motion?.matches)refresh();
-    $('description').textContent = $('details').value.trim() || ($('activity').value.trim() ? '' : 'Tartes de saison et gâteaux sur commande.');
-    const activity=$('activity').value;
+    $('description').textContent = $('details').value.trim() || ($('activity').value.trim() ? '' : 'Décrivez votre activité pour personnaliser cette maquette.');
     $('advice').textContent=profile(activity) ? 'Question à proposer à vos visiteurs — '+profile(activity)[2] : 'Décrivez votre spécialité et choisissez l’action à proposer à vos visiteurs.';
     $('action').textContent = goalFor(activity)+' ↗';
     $('foot').textContent = offer.id==='prestige' ? '01   /   Découvrir notre univers' : 'Accueil   ·   À propos';
@@ -510,7 +615,7 @@ body:has(.expanded){overflow:hidden}
     const a=pointer.x*.67+.38*sin(t*.4), b=.46+pointer.y*.57+.29*cos(t*.46);
     const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
     const hues={Terracotta:[255,162,86],Minéral:[105,191,255],Botanique:[135,237,173]};
-    const rgb=hues[$('theme').value]||hues.Terracotta;
+    const rgb=hues[themeFor()]||[191,211,228];
     const lobes={Gastronomie:5,Nature:7,Architecture:4,Abstrait:3}[previousArt]||3;
     const progress=1-Math.pow(Math.max(0,1-t/2),4);
     ctx.translate(cx+pointer.x*size*.14,cy+pointer.y*size*.1);
@@ -580,7 +685,7 @@ body:has(.expanded){overflow:hidden}
   function luminous(w,h,t,kind) {
     const mobile=w<530, x=w*(mobile? .58:.74)+pointer.x*w*.07, y=h*(mobile? .29:.46)+pointer.y*h*.07;
     const r=Math.min(w*.38,h*(mobile? .26:.48));
-    const colors={Terracotta:['#ff8541','#ffd694'],Minéral:['#5c82ff','#7dfaff'],Botanique:['#26cf99','#d0ff72']}[$('theme').value]||['#ff8541','#ffd694'];
+    const colors={Terracotta:['#ff8541','#ffd694'],Minéral:['#5c82ff','#7dfaff'],Botanique:['#26cf99','#d0ff72']}[themeFor()]||['#90b8d5','#f2ddb2'];
     ctx.globalCompositeOperation='lighter';
     ctx.globalAlpha=.26;
     const halo=ctx.createRadialGradient(x,y,0,x,y,r*1.32);
@@ -754,7 +859,7 @@ body:has(.expanded){overflow:hidden}
   function review(){
     const a=field('activity').value;
     $('review').textContent=offer.id==='elite'?'Étude personnalisée sur devis':[
-      offer.name,industry(a,field('needs').value),goalFor(a),selectedStyle()?.[1]
+      offer.name,industry(a,field('needs').value),goalFor(a),selectedStyle()?.[1],layoutLabels[layoutFor(a,field('needs').value)],themeFor(a,field('needs').value)
     ].filter(Boolean).join(' · ');
     field('needs').placeholder=profile(a) ? 'Exemple de question pour vos visiteurs — '+profile(a)[2] : 'Pages, services, fonctionnalités et préférences…';
   }
@@ -804,7 +909,7 @@ body:has(.expanded){overflow:hidden}
     b.appendChild(price);
     b.onclick=()=>{
       choose(item);
-      if (window.innerWidth<=850 && ['prestige','signature'].includes(item.id)) $('stage').scrollIntoView({block:'start'});
+      if (window.innerWidth<=850 && item.id!=='elite') $('editor').scrollIntoView({block:'start',behavior:'auto'});
     };
     $('tiers').appendChild(b);
   }
@@ -815,11 +920,14 @@ body:has(.expanded){overflow:hidden}
       const value=$(id==='needs'?'details':id).value.trim();
       if (!field(id).value || field(id).value === imported[id]) { field(id).value=value; imported[id]=value; }
     }
+    const reference=$('referenceInput').value.trim();
+    if (!field('references').value || field('references').value===imported.references) {field('references').value=reference; imported.references=reference;}
     showForm(true);
   };
   $('back').onclick=()=>{
     if (busy) return;
     for (const id of ['activity','company']) $(id).value=field(id).value;
+    $('referenceInput').value=field('references').value;
     choose(offer);
     $('company').focus();
   };
@@ -831,7 +939,7 @@ body:has(.expanded){overflow:hidden}
       val('website') && 'Site existant : '+val('website'),
       val('references') && 'Références : '+val('references')
     ];
-    if (offer.id!=='elite') lines.push('Direction visuelle : '+$('theme').value+' / '+industry(val('activity'),val('needs')),'Objectif : '+goalFor(val('activity')));
+    if (offer.id!=='elite') lines.push('Direction visuelle : '+themeFor(val('activity'),val('needs'))+' / '+industry(val('activity'),val('needs')),'Composition : '+layoutLabels[layoutFor(val('activity'),val('needs'))],'Objectif : '+goalFor(val('activity')));
     if (selectedStyle()) lines.push('Animation choisie : '+selectedStyle()[1]);
     return {offer:offer.name,priceLabel:offer.priceLabel.fr,contactName:val('contactName'),company:val('company'),
       email:val('email'),phone:val('phone'),country:val('country'),projectType:val('projectType'),
