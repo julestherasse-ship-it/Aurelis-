@@ -50,7 +50,7 @@ test('production proxy retains payload, idempotency and confirmed acceptance', a
   let sent;
   global.fetch = async (url, options) => {
     sent = { url, options };
-    return { ok: true, text: async () => JSON.stringify({ accepted: true, id: 'lead-test', duplicate: false }) };
+    return { ok: true, text: async () => JSON.stringify({ ok: true, accepted: true, id: 'lead-test', duplicate: false }) };
   };
   const response = await request('POST', payload, { 'x-idempotency-key': 'test-key' });
   assert.equal(response.statusCode, 200);
@@ -99,4 +99,45 @@ test('methods and preflight retain the original contract', async () => {
   assert.equal(options.statusCode, 204);
   const get = await request('GET');
   assert.equal(get.statusCode, 405);
+});
+
+test('a malformed or unconfirmed upstream 2xx never becomes success', async () => {
+  process.env.VERCEL_ENV = 'production';
+  const cases = [
+    '<html>temporary proxy page</html>',
+    JSON.stringify({ ok: false, accepted: true, id: 'lead-test' }),
+    JSON.stringify({ ok: true, accepted: 'false', id: 'lead-test' }),
+    JSON.stringify({ ok: true, accepted: true, id: null }),
+    JSON.stringify({ ok: true, accepted: true, id: '   ' }),
+    JSON.stringify({ ok: true, accepted: true, id: '00000000-0000-4000-8000-000000000000' }),
+    JSON.stringify({ ok: true, accepted: true, id: { value: 'lead' } }),
+  ];
+  for (const [i, body] of cases.entries()) {
+    global.fetch = async () => ({ ok: true, status: 200, text: async () => body });
+    const res = await request('POST', { test: true }, { 'x-forwarded-for': 'malformed-' + i });
+    assert.equal(res.statusCode, 502);
+    assert.equal(res.body.ok, false);
+    assert.equal(res.body.integration, 'aurelis-ai-invalid-response');
+  }
+});
+
+test('honeypot remains a silent non-acceptance and does not claim storage', async () => {
+  process.env.VERCEL_ENV = 'production';
+  global.fetch = async () => ({ ok: true, text: async () =>
+    JSON.stringify({ ok: true, accepted: false, id: '00000000-0000-4000-8000-000000000000' }) });
+  const res = await request('POST', { test: true }, { 'x-forwarded-for': 'honeypot-test' });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.accepted, false);
+});
+
+test('network errors time out safely without confirmation', async () => {
+  process.env.VERCEL_ENV = 'production';
+  global.fetch = async (_url, options) => {
+    assert.ok(options.signal instanceof AbortSignal);
+    throw new Error('simulated unavailable backend');
+  };
+  const res = await request('POST', { test: true }, { 'x-forwarded-for': 'network-test' });
+  assert.equal(res.statusCode, 502);
+  assert.equal(res.body.ok, false);
+  assert.equal(res.body.integration, 'aurelis-ai-unreachable');
 });

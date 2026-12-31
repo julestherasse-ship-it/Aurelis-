@@ -141,6 +141,7 @@ module.exports = async function handler(req, res) {
       method: "POST",
       headers,
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(14_000),
     });
   } catch {
     json(res, 502, {
@@ -168,7 +169,18 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const accepted = Boolean(data && data.accepted);
+  // A 2xx HTTP status alone does not prove a lead was stored.
+  // Never coerce an upstream string such as "false" into acceptance.
+  if (!data || data.ok !== true || typeof data.accepted !== "boolean" ||
+      (data.accepted && (typeof data.id !== "string" || !data.id.trim() || /^0{8}-0{4}-/.test(data.id.trim())))) {
+    json(res, 502, {
+      ok: false,
+      error: "La réception de votre demande n’a pas pu être confirmée. Réessayez.",
+      integration: "aurelis-ai-invalid-response",
+    });
+    return;
+  }
+  const accepted = data.accepted;
   json(res, 200, {
     ok: true,
     accepted,

@@ -1,0 +1,155 @@
+name: Aurelis — vérification avant lancement
+on:
+  push:
+    branches:
+      - main
+      - 'qa/launch-*'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Test real mobile editing and every sector
+        shell: bash
+        run: |
+          node scripts/serve-preview-test.cjs > /tmp/aurelis-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:3448/ > /dev/null && break; sleep 1; done
+          mkdir -p test-artifacts
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const base='http://127.0.0.1:3448';
+          const checks=[
+            ['Garage automobile à Mons','garage','garage'],['Brasserie gastronomique','restaurant','food'],['Friterie artisanale','fastfood','fastfood'],
+            ['Pâtisserie artisanale','bakery','bakery'],['Hôtel de charme','hotel','hotel'],['Agence immobilière','property','architecture'],
+            ['Fleuriste','florist','flora'],['Salon de coiffure','barber','barber'],['Institut de beauté','beauty','beauty'],
+            ['Joaillier créateur','jewelry','jewelry'],['Boutique de vêtements','retail','retail'],['Salle de fitness','fitness','fitness'],
+            ['Dentiste','health','health'],['Cabinet comptable','professional','professional'],['Plombier chauffagiste','craft','craft'],
+            ['Rénovation en bâtiment','construction','construction'],['Entreprise de livraison','transport','transport'],
+            ['SaaS comptable','technology','technology'],['Studio photographe','photography','photography'],['Organisation événementielle','events','events']
+          ];
+          async function noOverflow(page,label){
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth),'No horizontal overflow '+label);
+          }
+          async function imageReady(page,photo){
+            await page.waitForFunction(name=>{const img=document.querySelector('.sector-photo');return img && img.complete && img.naturalWidth>0 && img.getAttribute('src').endsWith('/'+name+'.webp')},photo);
+          }
+          async function dockVisible(page,width,height,label){
+            const stage=await page.locator('#stage').boundingBox(), sample=await page.locator('#sample').boundingBox();
+            assert(stage&&sample,'Dock exists '+label);
+            assert(sample.x>=-1 && sample.x+sample.width<=width+1,'Dock fits width '+label);
+            assert(sample.y>=-2 && sample.y+sample.height<=height+2,'Dock stays in viewport '+label+' '+JSON.stringify(sample));
+          }
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              const desktop=await browser.newPage({viewport:{width:1440,height:940},reducedMotion:'reduce'});
+              const errors=[];desktop.on('pageerror',e=>errors.push(e.message));
+              await desktop.goto(base+'/studio/?formule=signature');
+              await desktop.locator('#company').fill('Entreprise fictive');
+              let count=0;
+              for(const [activity,sector,photo] of checks){
+                await desktop.locator('#activity').fill(activity);
+                await desktop.locator('#details').fill('Prestations et spécialités');
+                assert.equal(await desktop.locator('#sample').getAttribute('data-sector'),sector,activity);
+                await imageReady(desktop,photo);
+                const choices=desktop.locator('#directionChoices button');
+                assert.equal(await choices.count(),3);
+                const seen=new Set();
+                for(let i=0;i<3;i++){
+                  await choices.nth(i).click();
+                  const sample=desktop.locator('#sample');
+                  seen.add((await sample.getAttribute('data-layout'))+'|'+(await sample.getAttribute('data-style')));
+                  assert.equal(await sample.getAttribute('data-preset'),String(i));
+                  assert.equal(await choices.nth(i).getAttribute('aria-pressed'),'true');
+                  await noOverflow(desktop,activity);
+                  count++;
+                }
+                assert.equal(seen.size,3,activity);
+              }
+              assert.equal(count,60);assert.deepEqual(errors,[]);
+              console.log('60 unique visual directions and 20 images verified in Chromium');
+              await desktop.close();
+              for(const [width,height] of [[320,640],[390,844],[430,780]]){
+                const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                for(const tier of ['essential','signature','prestige']){
+                  await page.goto(base+'/studio/?formule='+tier);
+                  assert(await page.locator('#panelActivity').isVisible());
+                  assert(!(await page.locator('#panelStyle').isVisible()));
+                  await page.locator('#company').fill('Garage Atlas');
+                  await page.locator('#activity').fill('Garage automobile à Mons');
+                  await page.locator('#details').fill('Entretien, diagnostic et carrosserie');
+                  await page.locator('#nextStyle').click();
+                  await page.locator('#tabStyle').waitFor();
+                  assert(await page.locator('#panelStyle').isVisible());
+                  assert(!(await page.locator('#panelActivity').isVisible()));
+                  await imageReady(page,'garage');
+                  for(let i=0;i<3;i++){
+                    await page.locator('#directionChoices button').nth(i).click();
+                    assert.equal(await page.locator('#sample').getAttribute('data-preset'),String(i));
+                    await dockVisible(page,width,height,tier+' '+i);
+                    await noOverflow(page,tier);
+                  }
+                  await page.locator('#directionChoices button').nth(1).click();
+                  if(width===390&&tier==='signature')await page.screenshot({path:'test-artifacts/mobile-style.png'});
+                  await page.locator('#moreDesign summary').click();
+                  await page.locator('#theme').selectOption('Bordeaux');
+                  await dockVisible(page,width,height,tier+' palette');
+                  await page.locator('#layout').selectOption('editorial');
+                  await dockVisible(page,width,height,tier+' composition');
+                  await page.locator('#referenceInput').fill('https://example.invalid/photo — atelier clair');
+                  await page.locator('#nextMotion').click();
+                  assert(await page.locator('#panelMotion').isVisible());
+                  if(tier!=='essential'){
+                    await page.locator('#variants button').last().click();
+                    await dockVisible(page,width,height,tier+' animation');
+                  }
+                  await page.locator('#expand').click();
+                  assert.equal(await page.locator('#stage').getAttribute('aria-modal'),'true');
+                  assert(await page.locator('#sectionPreview').isVisible(),'Complete preview shows the sections');
+                  if(width===390&&tier==='signature')await page.screenshot({path:'test-artifacts/mobile-full.png'});
+                  await page.locator('#expand').click();
+                  assert.equal(await page.locator('#expand').getAttribute('aria-expanded'),'false');
+                  assert(await page.locator('#tabMotion').isVisible());
+                  await page.locator('#continue').click();
+                  assert(await page.locator('#quote').isVisible());
+                  assert.match(await page.locator('[name=references]').inputValue(),/example.invalid/);
+                  const review=await page.locator('#review').innerText();
+                  assert.match(review,/Showroom premium/);assert.match(review,/Bordeaux/);assert.match(review,/Éditorial/);
+                  await page.locator('#back').click();
+                  assert(await page.locator('#panelActivity').isVisible());
+                }
+                assert.deepEqual(errors,[]);
+                console.log('Mobile '+width+'x'+height+' : preview dock, 3 styles, manual controls, animations, fullscreen and brief verified across 3 tiers');
+                await page.close();
+              }
+              const context=await browser.newContext();
+              const response=await context.request.post(base+'/api/leads',{data:{email:'test@example.invalid'}});
+              assert.equal(response.status(),503);assert.equal((await response.json()).integration,'preview-disabled');
+              await context.close();console.log('No real lead transmitted');
+            }finally{await browser.close();}
+          })().catch(error=>{console.error(error);process.exit(1);});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-mobile-visuals
+          path: test-artifacts/
+          if-no-files-found: ignore
