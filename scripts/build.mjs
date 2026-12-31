@@ -79,7 +79,7 @@ const requiredHome = [
   'exceptionnel',
   'Créer mon site',
   'Voir nos réalisations',
-  'dès 990',
+  'dès 790',
   'Audit gratuit',
   'data-audit-open',
   'Analyser mon site gratuitement',
@@ -132,7 +132,7 @@ const requiredEn = [
   'offerAssistant',
   'Help me choose',
   'Premium',
-  '€990',
+  '€790',
   'Aurelis Elite',
   'Mr Gaston',
   'Bryan Burger',
@@ -172,8 +172,8 @@ const forbidden = [
   'statistiques inventées',
 ];
 
-const priceTokensFr = ['990 €', '2 490 €', '4 490 €', 'Sur devis'];
-const priceTokensEn = ['€990', '€2,490', '€4,490', 'By quotation'];
+const priceTokensFr = ['790 €', '2 490 €', '4 490 €', 'Sur devis'];
+const priceTokensEn = ['€790', '€2,490', '€4,490', 'By quotation'];
 // Catalogue complet : home + offres (+ funnel). Les landings peuvent n’afficher qu’un sous-ensemble.
 const catalogFr = [html, offres, readFileSync(join(root, 'assets', 'lead-funnel.js'), 'utf8')];
 const catalogEn = [en, readFileSync(enOffers, 'utf8'), readFileSync(join(root, 'assets', 'lead-funnel.js'), 'utf8')];

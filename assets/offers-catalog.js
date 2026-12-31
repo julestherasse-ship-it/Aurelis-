@@ -10,8 +10,8 @@
       id: "essential",
       name: "Aurelis Essential",
       featured: false,
-      price: { amount: 990, from: false },
-      priceLabel: { fr: "990 € HTVA", en: "€990 excl. VAT" },
+      price: { amount: 790, from: false },
+      priceLabel: { fr: "790 € HTVA", en: "€790 excl. VAT" },
       positioning: {
         fr: "L’essentiel pour une présence professionnelle.",
         en: "The essentials for a professional presence.",
@@ -48,7 +48,7 @@
           "One round of revisions",
         ],
       },
-      budgetHint: { fr: "1 000 € – 2 500 €", en: "€1,000 – €2,500" },
+      budgetHint: { fr: "Moins de 1 000 €", en: "Under €1,000" },
       limits: {
         fr: [
           "Une seule page",

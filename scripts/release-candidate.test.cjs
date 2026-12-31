@@ -20,7 +20,7 @@ test("the production candidate drops preview gates without touching the live hom
   assert.match(html, /hreflang="en" href="https:\/\/aurelis\.ink\/en\/"/);
   assert.match(html, /property="og:url" content="https:\/\/aurelis\.ink\/"/);
   assert.match(html, /application\/ld\+json/);
-  assert.match(html, /990/);
+  assert.match(html, /790\s*€/);
   assert.match(html, /2[\s\u202f\u00a0]?490/);
   assert.match(html, /4[\s\u202f\u00a0]?490/);
   assert.match(html, /Sur devis/);

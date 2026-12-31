@@ -34,7 +34,7 @@ const WORKS = [
 ];
 
 const OFFERS = [
-  { name: "Aurelis Essential", priceFr: "990 € HTVA", priceEn: "€990 excl. VAT", tier: "01" },
+  { name: "Aurelis Essential", priceFr: "790 € HTVA", priceEn: "€790 excl. VAT", tier: "01" },
   { name: "Aurelis Signature", priceFr: "2 490 € HTVA", priceEn: "€2,490 excl. VAT", tier: "02" },
   { name: "Aurelis Prestige", priceFr: "4 490 € HTVA", priceEn: "€4,490 excl. VAT", tier: "03", featured: true },
   { name: "Aurelis Elite", priceFr: "Sur devis", priceEn: "By quotation", tier: "04" },

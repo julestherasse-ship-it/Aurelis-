@@ -5,7 +5,7 @@ const code = readFileSync(new URL("../assets/offer-assistant.js", import.meta.ur
 const window = {
   AurelisOffers: {
     byId: {
-      essential: { name: "Aurelis Essential", priceLabel: { fr: "990", en: "990" }, benefit: { fr: "b", en: "b" }, features: { fr: ["a"], en: ["a"] } },
+      essential: { name: "Aurelis Essential", priceLabel: { fr: "790", en: "790" }, benefit: { fr: "b", en: "b" }, features: { fr: ["a"], en: ["a"] } },
       signature: { name: "Aurelis Signature", priceLabel: { fr: "2490", en: "2490" }, benefit: { fr: "b", en: "b" }, features: { fr: ["a"], en: ["a"] } },
       prestige: { name: "Aurelis Prestige", priceLabel: { fr: "4490", en: "4490" }, benefit: { fr: "b", en: "b" }, features: { fr: ["a"], en: ["a"] } },
       elite: { name: "Aurelis Elite", priceLabel: { fr: "7490", en: "7490" }, benefit: { fr: "b", en: "b" }, features: { fr: ["a"], en: ["a"] } },

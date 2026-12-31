@@ -6,7 +6,7 @@
   "use strict";
 
   var OFFERS = {
-    "Aurelis Essential": { fr: "990 € HTVA", en: "€990 excl. VAT" },
+    "Aurelis Essential": { fr: "790 € HTVA", en: "€790 excl. VAT" },
     "Aurelis Signature": { fr: "2 490 € HTVA", en: "€2,490 excl. VAT" },
     "Aurelis Prestige": { fr: "4 490 € HTVA", en: "€4,490 excl. VAT" },
     "Aurelis Elite": { fr: "Sur devis", en: "By quotation" },
@@ -177,25 +177,22 @@
 
   function readStoredOffer() {
     var offer = null;
-    var price = null;
     try {
       offer = sessionStorage.getItem(STORAGE_OFFER);
-      price = sessionStorage.getItem(STORAGE_PRICE);
     } catch (err) {
       /* noop */
     }
     var params = new URLSearchParams(window.location.search);
     if (params.get("offre") || params.get("offer")) offer = params.get("offre") || params.get("offer");
-    if (params.get("prix") || params.get("price")) price = params.get("prix") || params.get("price");
-    if (offer && OFFERS[offer] && !price) price = priceFor(offer);
-    return { offer: offer && OFFERS[offer] ? offer : null, price: price || "" };
+    // A cached or URL-supplied price must not override the current catalogue.
+    return { offer: offer && OFFERS[offer] ? offer : null, price: offer ? priceFor(offer) : "" };
   }
 
   function persistOffer(offer, price) {
     if (!offer || !OFFERS[offer]) return;
     try {
       sessionStorage.setItem(STORAGE_OFFER, offer);
-      sessionStorage.setItem(STORAGE_PRICE, price || priceFor(offer));
+      sessionStorage.setItem(STORAGE_PRICE, priceFor(offer));
     } catch (err) {
       /* noop */
     }
@@ -366,6 +363,7 @@
   }
 
   function setSummary(offer, price) {
+    price = offer ? priceFor(offer) : "";
     var copy = t();
     var nameEl = document.getElementById("leadOfferName");
     var metaEl = document.getElementById("leadOfferMeta");
@@ -574,7 +572,7 @@
       budget: String(form.elements.budget.value).trim() || copy.budgets[copy.budgets.length - 1],
       desiredDate: String(form.elements.desiredDate.value).trim() || copy.desiredDefault,
       offer: offer,
-      priceLabel: String(form.elements.priceLabel.value).trim() || priceFor(offer),
+      priceLabel: priceFor(offer),
       language: String(form.elements.language.value).trim() || detectLanguage(),
       consent: true,
       companyWebsiteConfirm: String(form.elements.companyWebsiteConfirm.value || ""),
@@ -685,13 +683,7 @@
       var card = el.closest("[data-offer]");
       if (card) offer = card.getAttribute("data-offer");
     }
-    var price = el.getAttribute("data-price");
-    if (!price) {
-      var card2 = el.closest("[data-offer]");
-      if (card2) price = card2.getAttribute("data-price");
-    }
-    if (!price && offer) price = priceFor(offer);
-    return offer && OFFERS[offer] ? { offer: offer, price: price || priceFor(offer) } : null;
+    return offer && OFFERS[offer] ? { offer: offer, price: priceFor(offer) } : null;
   }
 
   function onCtaClick(e) {

@@ -328,3 +328,12 @@ test('Studio: conversion only for an accepted, new lead with measurement consent
   await preview.submit();
   assert.equal(preview.conversions.length,0);
 });
+
+test('Essential à 790 euros : le Studio et le brief correspondent au catalogue',async()=>{
+  const {e,fields,requests,submit}=open('essential','aurelis.ink',[{ok:true,accepted:true,id:'lead-test'}]);
+  e.company.value='Test local';e.activity.value='Garage automobile';e.details.value='Entretien et diagnostic';
+  e.continue.onclick();assert.match(e.selection.textContent,/790 € HTVA/);fields.needs.value='Un projet de site professionnel';fields.email.value='test@example.invalid';fields.consent.checked=true;
+  await submit();
+  assert.equal(requests.length,1);
+  assert.equal(requests[0][1].priceLabel,'790 € HTVA');
+});

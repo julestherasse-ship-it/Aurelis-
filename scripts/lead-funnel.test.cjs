@@ -95,3 +95,11 @@ test('validation avant envoi', async () => {
   await h.send({email:'incorrect'});
   assert.equal(h.posts.length, 0);
 });
+
+test('Essential: anciens prix et prix manipulés ne remplacent pas le catalogue', async () => {
+  for (const [locale,expected] of [['fr','790 € HTVA'],['en','€790 excl. VAT']]) {
+    const h = harness(locale);
+    assert.equal(await h.send({offer:'Aurelis Essential',priceLabel:'prix périmé'}), true);
+    assert.equal(h.posts[0].priceLabel,expected);
+  }
+});

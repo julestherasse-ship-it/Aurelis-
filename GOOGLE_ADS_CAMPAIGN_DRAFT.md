@@ -77,7 +77,7 @@ Respecter limites Google (titres ~30 car., descriptions ~90 car.).
 
 ### Titres (mix)
 1. Création de sites internet  
-2. Site pro dès 990 € HTVA  
+2. Site pro dès 790 € HTVA  
 3. Agence web Aurelis — Mons  
 4. Sites premium pour entreprises  
 5. Demandez votre devis  
@@ -90,7 +90,7 @@ Respecter limites Google (titres ~30 car., descriptions ~90 car.).
 12. Devis après échange humain  
 
 ### Descriptions
-1. Sites internet professionnels dès 990 € HTVA. Design soigné, parcours mobile, devis humain.  
+1. Sites internet professionnels dès 790 € HTVA. Design soigné, parcours mobile, devis humain.  
 2. Découvrez nos réalisations (Mr Gaston, Bryan Burger) et démarrez votre projet en ligne.  
 3. Essential, Signature, Prestige, Elite — choisissez l’offre adaptée à votre entreprise.  
 4. Pas de paiement avant devis validé. Hébergement et domaines facturés séparément.  
