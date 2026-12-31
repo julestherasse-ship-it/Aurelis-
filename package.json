@@ -5,7 +5,7 @@
   "description": "Aurelis — Agence web premium",
   "scripts": {
     "dev": "npx --yes serve -l 3000 .",
-    "build": "node scripts/build.mjs && node scripts/build-preview.mjs && node scripts/publish-v3.mjs",
+    "build": "node scripts/build.mjs && node scripts/build-preview.mjs && node scripts/publish-v3.mjs && node scripts/validate-seo-urls.mjs",
     "test": "node --test scripts/preview-safety.test.cjs scripts/release-candidate.test.cjs scripts/studio.test.cjs scripts/lead-funnel.test.cjs scripts/studio-measurement.test.cjs && npm run build",
     "test:preview": "playwright test --config scripts/playwright-preview.config.cjs",
     "lint": "node scripts/build.mjs && node scripts/build-preview.mjs && node scripts/publish-v3.mjs",

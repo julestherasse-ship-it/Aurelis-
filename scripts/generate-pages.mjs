@@ -388,8 +388,8 @@ const landings = [
     title: "Création de site web pour entreprises | Aurelis",
     description:
       "Création de sites web pour entreprises : structure claire, design soigné, performance et prise de contact. Offres Aurelis transparentes.",
-    canonical: `${SITE}/creation-site-web-entreprise/`,
-    alt: `${SITE}/en/business-website/`,
+    canonical: `${SITE}/creation-site-web-entreprise`,
+    alt: `${SITE}/en/business-website`,
     eyebrow: "Sites pour entreprises",
     h1: "Un site web qui présente votre entreprise avec <em>clarté</em>.",
     lead: "Aurelis conçoit des sites vitrines professionnels pour les entreprises qui veulent inspirer confiance dès la première visite — sans promesse de ranking magique.",
@@ -407,8 +407,8 @@ const landings = [
     title: "Business website design | Aurelis",
     description:
       "Business website design with clear structure, refined visuals and fast contact. Transparent Aurelis offers for companies.",
-    canonical: `${SITE}/en/business-website/`,
-    alt: `${SITE}/creation-site-web-entreprise/`,
+    canonical: `${SITE}/en/business-website`,
+    alt: `${SITE}/creation-site-web-entreprise`,
     eyebrow: "Business websites",
     h1: "A website that presents your company with <em>clarity</em>.",
     lead: "Aurelis designs professional brochure sites for companies that need trust from the first visit — with no magical ranking promises.",
@@ -426,8 +426,8 @@ const landings = [
     title: "Refonte de site web | Aurelis",
     description:
       "Refonte de site web : moderniser l’image, clarifier le parcours, améliorer la performance et les contacts. Devis après échange.",
-    canonical: `${SITE}/refonte-site-web/`,
-    alt: `${SITE}/en/website-redesign/`,
+    canonical: `${SITE}/refonte-site-web`,
+    alt: `${SITE}/en/website-redesign`,
     eyebrow: "Refonte",
     h1: "Moderniser un site existant sans perdre <em>l’essentiel</em>.",
     lead: "Nous reprenons votre site actuel pour le rendre plus clair, plus rapide et plus convaincant — en conservant ce qui fonctionne déjà.",
@@ -445,8 +445,8 @@ const landings = [
     title: "Website redesign | Aurelis",
     description:
       "Website redesign: refresh your brand presence, clarify the journey, improve performance and contact. Quote after a first call.",
-    canonical: `${SITE}/en/website-redesign/`,
-    alt: `${SITE}/refonte-site-web/`,
+    canonical: `${SITE}/en/website-redesign`,
+    alt: `${SITE}/refonte-site-web`,
     eyebrow: "Redesign",
     h1: "Modernise an existing site without losing what <em>matters</em>.",
     lead: "We rebuild your current website to make it clearer, faster and more convincing — keeping what already works.",
@@ -464,8 +464,8 @@ const landings = [
     title: "Création de site premium | Aurelis",
     description:
       "Création de site premium : direction artistique soignée, interactions fines, performance et image haut de gamme. Offres Prestige & Elite.",
-    canonical: `${SITE}/creation-site-premium/`,
-    alt: `${SITE}/en/premium-website/`,
+    canonical: `${SITE}/creation-site-premium`,
+    alt: `${SITE}/en/premium-website`,
     eyebrow: "Premium",
     h1: "Une présence digitale à la hauteur d’une marque <em>exigeante</em>.",
     lead: "Pour les entreprises et maisons qui refusent le template générique : direction artistique, motion mesuré et expérience soignée.",
@@ -483,8 +483,8 @@ const landings = [
     title: "Premium website design | Aurelis",
     description:
       "Premium website design: careful art direction, refined motion, performance and high-end presence. Prestige & Elite offers.",
-    canonical: `${SITE}/en/premium-website/`,
-    alt: `${SITE}/creation-site-premium/`,
+    canonical: `${SITE}/en/premium-website`,
+    alt: `${SITE}/creation-site-premium`,
     eyebrow: "Premium",
     h1: "A digital presence worthy of a <em>demanding</em> brand.",
     lead: "For companies that refuse generic templates: art direction, measured motion and a carefully crafted experience.",
@@ -501,8 +501,8 @@ const landings = [
 function legalPage(lang) {
   const isEn = lang === "en";
   const path = isEn ? "en/legal-notice/index.html" : "mentions-legales/index.html";
-  const canonical = isEn ? `${SITE}/en/legal-notice/` : `${SITE}/mentions-legales/`;
-  const alt = isEn ? `${SITE}/mentions-legales/` : `${SITE}/en/legal-notice/`;
+  const canonical = isEn ? `${SITE}/en/legal-notice` : `${SITE}/mentions-legales`;
+  const alt = isEn ? `${SITE}/mentions-legales` : `${SITE}/en/legal-notice`;
   const title = isEn ? "Legal notice | Aurelis" : "Mentions légales | Aurelis";
   const description = isEn
     ? "Legal notice for aurelis.ink — publisher, contact and liability."
@@ -557,8 +557,8 @@ function legalPage(lang) {
 function privacyPage(lang) {
   const isEn = lang === "en";
   const path = isEn ? "en/privacy-policy/index.html" : "politique-confidentialite/index.html";
-  const canonical = isEn ? `${SITE}/en/privacy-policy/` : `${SITE}/politique-confidentialite/`;
-  const alt = isEn ? `${SITE}/politique-confidentialite/` : `${SITE}/en/privacy-policy/`;
+  const canonical = isEn ? `${SITE}/en/privacy-policy` : `${SITE}/politique-confidentialite`;
+  const alt = isEn ? `${SITE}/politique-confidentialite` : `${SITE}/en/privacy-policy`;
   const title = isEn ? "Privacy policy | Aurelis" : "Politique de confidentialité | Aurelis";
   const description = isEn
     ? "How Aurelis processes contact data, cookies and measurement tools."
