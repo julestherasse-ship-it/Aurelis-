@@ -6,8 +6,8 @@ const read = p => fs.readFileSync(require('node:path').join(__dirname, '..', p),
 const html = read('studio/index.html');
 const code = html.split('<script>')[1].split('</script>')[0];
 const catalog = read('assets/offers-catalog.js');
-function open(slug, hostname='test.vercel.app', replies=[]) {
-  const elements={}, fields={}, requests=[];
+function open(slug, hostname='test.vercel.app', replies=[], measurementConsent=false) {
+  const elements={}, fields={}, requests=[], conversions=[];
   function element() {
     return {value:'',children:[],set textContent(v){this.children=[];this.text=v},get textContent(){return this.text},dataset:{},classList:{add(){},remove(){}},
       appendChild(c){this.children.push(c)},setAttribute(k,v){this[k]=v},focus(){},
@@ -21,13 +21,13 @@ function open(slug, hostname='test.vercel.app', replies=[]) {
   fields.email.value='test@example.org';
   fields.consent.checked=true;
   const location={hostname,protocol:'https:',search:'?formule='+slug};
-  const ctx=vm.createContext({document:{getElementById:id=>e[id],createElement:element},window:{},location,URLSearchParams,crypto:require('node:crypto').webcrypto,AbortSignal,
+  const ctx=vm.createContext({document:{getElementById:id=>e[id],createElement:element},window:{AurelisConsent:{hasMeasurementConsent:()=>measurementConsent},AurelisAnalytics:{formSuccess:data=>conversions.push(data)}},location,URLSearchParams,crypto:require('node:crypto').webcrypto,AbortSignal,
     fetch:async(url,settings)=>{requests.push([url,JSON.parse(settings.body)]);return {ok:true,json:async()=>replies.shift()}}});
   vm.runInContext(catalog,ctx);
   vm.runInContext(read("assets/studio-directions.js"),ctx);
   vm.runInContext(code,ctx);
   fields.consent.checked=true;
-  return {e,fields,requests,location,submit:()=>e.quote.onsubmit({preventDefault(){}})};
+  return {e,fields,requests,location,conversions,submit:()=>e.quote.onsubmit({preventDefault(){}})};
 }
 for (const slug of ['essential','signature','prestige']) {
   test('maquette et brief '+slug,()=>{
@@ -303,4 +303,28 @@ test('Onglets mobiles et sélection d’une direction conservée dans le brief',
   assert.match(e.draft.value,/Maquette de référence : Showroom premium/);
   assert.match(e.draft.value,/Secteur : Garage & automobile/);
   assert.match(e.draft.value,/Composition : Immersif/);
+});
+
+test('Studio: conversion only for an accepted, new lead with measurement consent',async()=>{
+  for(const [allow,reply,expected] of [
+    [true,{ok:true,accepted:true,id:'lead-new',opportunityId:'opp-1'},1],
+    [false,{ok:true,accepted:true,id:'lead-new'},0],
+    [true,{ok:true,accepted:true,id:'lead-new',duplicate:true},0],
+    [true,{ok:true,accepted:false,id:'lead-new'},0],
+    [true,{ok:true,accepted:true,id:'00000000-0000-4000-8000-000000000000'},0],
+  ]){
+    const {submit,conversions}=open('elite','aurelis.ink',[reply],allow);
+    await submit();
+    assert.equal(conversions.length,expected);
+    if(expected){
+      assert.equal(conversions[0].recorded,true);
+      assert.equal(conversions[0].id,'lead-new');
+      assert.equal(conversions[0].offer,'Aurelis Elite');
+      assert.equal(conversions[0].qualified,true);
+      assert.equal('email' in conversions[0],false);
+    }
+  }
+  const preview=open('elite','test.vercel.app',[{ok:true,accepted:true,id:'lead-new'}],true);
+  await preview.submit();
+  assert.equal(preview.conversions.length,0);
 });

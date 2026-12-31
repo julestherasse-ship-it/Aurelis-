@@ -8,6 +8,8 @@
 <meta name="description" content="Préparez votre site avec Aurelis. Comparez les styles, les animations et les objectifs avant de demander un devis.">
 <script src="/assets/offers-catalog.js"></script>
 <script src="/assets/studio-directions.js"></script>
+<script src="/assets/config.js" defer></script>
+<script src="/assets/studio-measurement.js" defer></script>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--gold:#e7ca91;--line:#393831}
@@ -1175,6 +1177,14 @@ body:has(.expanded){overflow:hidden}
       const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json','X-Idempotency-Key':attempt.key},body:JSON.stringify({...d,idempotencyKey:attempt.key}),signal:AbortSignal.timeout(18000)});
       const result=await response.json();
       if (!response.ok || !result.ok || result.accepted!==true || !result.id || /^00000000-0000-/.test(result.id)) throw Error();
+      // Only count a new, server-confirmed lead with explicit measurement consent.
+      // Analytics failure must never turn a stored lead into a failed submission.
+      try {
+        if (!result.duplicate && window.AurelisConsent?.hasMeasurementConsent()) {
+          window.AurelisAnalytics?.formSuccess({offer:d.offer,id:result.id,duplicate:false,
+            qualified:!!result.opportunityId,intent:'project',recorded:true});
+        }
+      } catch (_) {}
       attempt=null;
       form.reset();
       $('review').textContent='';
