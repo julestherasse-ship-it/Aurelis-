@@ -452,6 +452,9 @@ function OfferForm({ offers, selectedOffer, setSelectedOffer }: Props & { select
 }
 
 export function AurelisLanding({ offers }: Props) {
+  // Keep the prerender and first client render identical across New Year.
+  const [year, setYear] = useState<number | null>(null);
+  useLayoutEffect(() => { setYear(new Date().getFullYear()); }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedOffer, setSelectedOffer] = useState(offers[1]?.name ?? offers[0]?.name ?? "Aurelis Signature");
   useLayoutEffect(() => {
@@ -584,7 +587,7 @@ export function AurelisLanding({ offers }: Props) {
           <div className="aurelis-cinema-logo" aria-hidden="true">AURELIS</div>
           <div className="aurelis-cinema-message">
             <p className="aurelis-kicker">Entrer dans l’expérience</p>
-            <h1 className="aurelis-display">Le digital<br /><em>avec une signature.</em></h1>
+            <div className="aurelis-display aurelis-intro-title">Le digital<br /><em>avec une signature.</em></div>
             <p>Faites défiler pour découvrir la direction.</p><a className="aurelis-intro-mobile-cta aurelis-button aurelis-button-gold" href="/studio/">Démarrer mon projet <Arrow /></a>
           </div>
           <div className="aurelis-cinema-index" aria-hidden="true">00 <span /> 01</div>
@@ -788,7 +791,7 @@ export function AurelisLanding({ offers }: Props) {
           <div className="aurelis-finale-light" aria-hidden="true"><span /><span /></div>
           <SignatureFilament id="finale" className="aurelis-filament--finale" />
           <div className="aurelis-finale-brand" aria-hidden="true"><Mark /><span>AURELIS</span></div>
-          <div className="aurelis-contact-top"><p className="aurelis-kicker">06 — L’impulsion suivante</p><span className="aurelis-contact-count">AURELIS / 2026</span></div>
+          <div className="aurelis-contact-top"><p className="aurelis-kicker">06 — L’impulsion suivante</p><span className="aurelis-contact-count">AURELIS / MONS</span></div>
           <Reveal className="aurelis-contact-heading"><h2 id="contact-title" className="aurelis-display"><span className="aurelis-final-line"><span>DONNONS VIE</span></span>{" "}<span className="aurelis-final-line"><span><em>À VOTRE AMBITION.</em></span></span></h2><a className="aurelis-button aurelis-button-gold aurelis-final-cta aurelis-magnetic" href="/studio/">Démarrer mon projet <Arrow /></a></Reveal>
         </div>
         <Reveal className="aurelis-contact-form-wrap aurelis-reveal-slow"><OfferForm offers={offers} selectedOffer={selectedOffer} setSelectedOffer={setSelectedOffer} /></Reveal>
@@ -796,7 +799,7 @@ export function AurelisLanding({ offers }: Props) {
 
       <footer className="aurelis-footer">
         <div className="aurelis-footer-main"><a className="aurelis-logo" href="#top"><Mark /><span>AURELIS</span></a><p>Expériences digitales<br />et intelligence appliquée.</p><a className="aurelis-footer-top" href="#top">Retour en haut <Arrow diagonal /></a></div>
-        <div className="aurelis-footer-bottom"><span>© {new Date().getFullYear()} Aurelis. Tous droits réservés.</span><a href="/mentions-legales/">Mentions légales</a><a href="/politique-confidentialite/">Confidentialité</a><a href="/en/" lang="en">English</a><a href="tel:+32495380329">0495 38 03 29</a><a href="mailto:julestherasse@gmail.com">Email</a><a href="/site-classique/#faq">Questions fréquentes</a><span className="aurelis-footer-location">Conçu avec intention <b>✦</b></span></div>
+        <div className="aurelis-footer-bottom"><span>©{year ? " " + year : ""} Aurelis. Tous droits réservés.</span><a href="/mentions-legales/">Mentions légales</a><a href="/politique-confidentialite/">Confidentialité</a><a href="/en/" lang="en">English</a><a href="tel:+32495380329">0495 38 03 29</a><a href="mailto:julestherasse@gmail.com">Email</a><a href="/site-classique/#faq">Questions fréquentes</a><span className="aurelis-footer-location">Conçu avec intention <b>✦</b></span></div>
       </footer>
     </main>
   );
