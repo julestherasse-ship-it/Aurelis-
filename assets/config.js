@@ -1,7 +1,7 @@
 /**
  * Configuration publique Aurelis (pas de secrets).
  *
- * Après immatriculation belge : renseigner `company.*` (BCE, TVA, siège)
+ * Confirmer l’adresse professionnelle avant activation
  * puis mettre à jour les pages légales et redéployer.
  * Ne jamais inventer de numéros d’entreprise ou de TVA.
  */
@@ -16,18 +16,18 @@ window.AURELIS_CONFIG = {
   founder: "Jules Therasse",
 
   /**
-   * Identité légale — laisser vide jusqu’à obtention officielle (Securex).
+   * Identifiants issus des justificatifs Securex. Adresse à confirmer.
    * Miroir des champs Aurelis AI → Paramètres → Entreprise.
    */
   company: {
-    commercialName: "",
-    legalName: "",
+    commercialName: "Aurelis",
+    legalName: "Jules Therasse",
     addressLine: "",
     postalCode: "",
     city: "Mons",
     country: "Belgique",
-    companyNumber: "",
-    vatNumber: "",
+    companyNumber: "1044.438.788",
+    vatNumber: "BE1044438788",
     iban: "",
     paymentTerms: "50% à l’acceptation du devis · 50% avant livraison",
     /** true uniquement quand BCE + TVA + adresse sont officiels */

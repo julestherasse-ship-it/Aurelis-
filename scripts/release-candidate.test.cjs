@@ -17,7 +17,7 @@ test("the production candidate drops preview gates without touching the live hom
   assert.doesNotMatch(html, /noindex/i);
   assert.doesNotMatch(html, /Prévisualisation|preview-notice/);
   assert.match(html, /rel="canonical" href="https:\/\/aurelis\.ink\/"/);
-  assert.match(html, /hreflang="en" href="https:\/\/aurelis\.ink\/en\/"/);
+  assert.match(html, /hreflang="en" href="https:\/\/aurelis\.ink\/en"/);
   assert.match(html, /property="og:url" content="https:\/\/aurelis\.ink\/"/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /790\s*€/);

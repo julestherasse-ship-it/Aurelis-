@@ -55,8 +55,8 @@ function shell({ lang, title, description, canonical, altLangHref, altLang, body
   const privacy = isEn ? "/en/privacy-policy/" : "/politique-confidentialite/";
   const legal = isEn ? "/en/legal-notice/" : "/mentions-legales/";
   const nav = isEn
-    ? `<a href="${home}">Home</a><a href="${offers}">Offers</a><a href="/en/business-website/">Business sites</a><a href="#contact" class="nav-cta">Contact</a>`
-    : `<a href="${home}">Accueil</a><a href="${offers}">Offres</a><a href="/creation-site-web-entreprise/">Sites entreprise</a><a href="#contact" class="nav-cta">Contact</a>`;
+    ? `<a href="${home}">Home</a><a href="${offers}">Offers</a><a href="/en/business-website/">Business sites</a><a href="${body.includes('id="contact"') ? "" : home}#contact" class="nav-cta">Contact</a>`
+    : `<a href="${home}">Accueil</a><a href="${offers}">Offres</a><a href="/creation-site-web-entreprise/">Sites entreprise</a><a href="${body.includes('id="contact"') ? "" : home}#contact" class="nav-cta">Contact</a>`;
   const footerAbout = isEn
     ? "Premium web studio for businesses that need a credible, fast and conversion-minded website."
     : "Agence web premium pour les entreprises qui veulent un site crédible, rapide et orienté conversion.";
@@ -247,7 +247,7 @@ body.atelier .footer,
       <div class="footer-brand"><a href="${home}" class="logo">Aure<span>lis</span></a><p>${footerAbout}</p></div>
       <div class="footer-col"><h4>Contact</h4><span>Jules Therasse</span><a href="tel:+32495380329">0495 38 03 29</a><a href="mailto:julestherasse@gmail.com">julestherasse@gmail.com</a></div>
       <div class="footer-col"><h4>${isEn ? "Explore" : "Explorer"}</h4><a href="${offers}">${isEn ? "Offers" : "Offres"}</a><a href="${home}">${isEn ? "Home" : "Accueil"}</a></div>
-      <div class="footer-col"><h4>${isEn ? "Legal" : "Légal"}</h4><a href="${legal}">${legalLabel}</a><a href="${privacy}">${privacyLabel}</a></div>
+      <div class="footer-col"><h4>${isEn ? "Legal" : "Légal"}</h4><a href="/cgv" lang="fr">${isEn ? "B2B terms (FR)" : "CGV pro"}</a> <a href="${legal}">${legalLabel}</a><a href="${privacy}">${privacyLabel}</a></div>
     </div>
     <div class="footer-bottom"><p>&copy; ${new Date().getFullYear()} Aurelis</p><p>aurelis.ink</p></div>
   </div></footer>
@@ -513,9 +513,9 @@ function legalPage(lang) {
       <h2>Publisher</h2>
       <p>Website published by Jules Therasse — Aurelis (Mons, Belgium).</p>
       <p>Email: <a href="mailto:julestherasse@gmail.com">julestherasse@gmail.com</a><br>Phone: <a href="tel:+32495380329">0495 38 03 29</a></p>
-      <p><em>Belgian company number (BCE) and VAT ID will be added after official registration — do not invent numbers.</em></p>
+      <p>Jules Therasse, sole trader operating as Aurelis.<br>Enterprise no. 1044.438.788 · VAT BE1044438788</p>
       <h2>Pricing</h2>
-      <p>Catalogue prices exclude VAT. Applicable Belgian VAT will appear on quotes and invoices once VAT identification is active.</p>
+      <p>Small business VAT exemption scheme. VAT is not charged on eligible transactions. Your quotation specifies the applicable tax treatment and the amount payable.</p>
       <h2>Hosting</h2>
       <p>Hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.</p>
       <h2>Intellectual property</h2>
@@ -528,9 +528,9 @@ function legalPage(lang) {
       <h2>Éditeur</h2>
       <p>Site édité par Jules Therasse — Aurelis (Mons, Belgique).</p>
       <p>Email : <a href="mailto:julestherasse@gmail.com">julestherasse@gmail.com</a><br>Téléphone : <a href="tel:+32495380329">0495 38 03 29</a></p>
-      <p><em>Numéro d’entreprise (BCE) et numéro de TVA belge : à renseigner après immatriculation — ne pas inventer de numéros.</em></p>
+      <p>Jules Therasse, entrepreneur individuel exerçant sous le nom Aurelis.<br>BCE 1044.438.788 · TVA BE1044438788</p>
       <h2>Tarifs</h2>
-      <p>Les prix catalogue sont indiqués hors TVA (HTVA). La TVA applicable sera précisée sur les devis et factures une fois l’identification TVA active.</p>
+      <p>Régime particulier de franchise des petites entreprises. Aucune TVA portée en compte pour les opérations couvertes par ce régime. Le devis précise le traitement applicable et le montant à payer.</p>
       <h2>Hébergement</h2>
       <p>Hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.</p>
       <h2>Propriété intellectuelle</h2>

@@ -799,7 +799,7 @@ export function AurelisLanding({ offers }: Props) {
 
       <footer className="aurelis-footer">
         <div className="aurelis-footer-main"><a className="aurelis-logo" href="#top"><Mark /><span>AURELIS</span></a><p>Expériences digitales<br />et intelligence appliquée.</p><a className="aurelis-footer-top" href="#top">Retour en haut <Arrow diagonal /></a></div>
-        <div className="aurelis-footer-bottom"><span>©{year ? " " + year : ""} Aurelis. Tous droits réservés.</span><a href="/mentions-legales/">Mentions légales</a><a href="/politique-confidentialite/">Confidentialité</a><a href="/en/" lang="en">English</a><a href="tel:+32495380329">0495 38 03 29</a><a href="mailto:julestherasse@gmail.com">Email</a><a href="/site-classique/#faq">Questions fréquentes</a><span className="aurelis-footer-location">Conçu avec intention <b>✦</b></span></div>
+        <div className="aurelis-footer-bottom"><span>©{year ? " " + year : ""} Aurelis. Tous droits réservés.</span><a href="/cgv">CGV pro</a> <a href="/mentions-legales/">Mentions légales</a><a href="/politique-confidentialite/">Confidentialité</a><a href="/en/" lang="en">English</a><a href="tel:+32495380329">0495 38 03 29</a><a href="mailto:julestherasse@gmail.com">Email</a><a href="/site-classique/#faq">Questions fréquentes</a><span className="aurelis-footer-location">Conçu avec intention <b>✦</b></span></div>
       </footer>
     </main>
   );
