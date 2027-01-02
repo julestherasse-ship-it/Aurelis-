@@ -511,7 +511,7 @@ function legalPage(lang) {
     ? `<main class="legal-page"><div class="container">
       <h1>Legal notice</h1>
       <h2>Publisher</h2>
-      <p>Website published by Jules Therasse — Aurelis (Mons, Belgium).</p>
+      <p>Aurelis<br>Parc de la Sablonnière 14, boîte 41, 7000 Mons, Belgium.</p>
       <p>Email: <a href="mailto:julestherasse@gmail.com">julestherasse@gmail.com</a><br>Phone: <a href="tel:+32495380329">0495 38 03 29</a></p>
       <p>Jules Therasse, sole trader operating as Aurelis.<br>Enterprise no. 1044.438.788 · VAT BE1044438788</p>
       <h2>Pricing</h2>
@@ -526,7 +526,7 @@ function legalPage(lang) {
     : `<main class="legal-page"><div class="container">
       <h1>Mentions légales</h1>
       <h2>Éditeur</h2>
-      <p>Site édité par Jules Therasse — Aurelis (Mons, Belgique).</p>
+      <p>Aurelis<br>Parc de la Sablonnière 14, boîte 41, 7000 Mons, Belgique.</p>
       <p>Email : <a href="mailto:julestherasse@gmail.com">julestherasse@gmail.com</a><br>Téléphone : <a href="tel:+32495380329">0495 38 03 29</a></p>
       <p>Jules Therasse, entrepreneur individuel exerçant sous le nom Aurelis.<br>BCE 1044.438.788 · TVA BE1044438788</p>
       <h2>Tarifs</h2>
